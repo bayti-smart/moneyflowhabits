@@ -2,18 +2,62 @@ import os, json, re, time, requests
 from .common import cfg, log
 
 
+_GBASE = "https://generativelanguage.googleapis.com/v1beta"
+_MODEL = None
+
+
+def _gheaders():
+    return {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}
+
+
+def _pick_model():
+    """Find the newest stable Flash model that this key can use (model names change over time)."""
+    global _MODEL
+    r = requests.get(f"{_GBASE}/models", headers=_gheaders(), params={"pageSize": 200}, timeout=60)
+    r.raise_for_status()
+    names = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+    log.info("Gemini models available: %s", ", ".join(names))
+    skip = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "vision", "learnlm", "gemma", "customtools")
+
+    def ver(n):
+        m = re.search(r"gemini-(\d+)(?:\.(\d+))?", n)
+        return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+
+    def ok(n, allow_preview, allow_lite):
+        if "flash" not in n or any(x in n for x in skip):
+            return False
+        if not allow_lite and "lite" in n:
+            return False
+        return allow_preview or not any(x in n for x in ("preview", "exp"))
+    for prev, lite in ((False, False), (True, False), (True, True)):
+        c = sorted([n for n in names if ok(n, prev, lite)], key=ver, reverse=True)
+        if c:
+            _MODEL = c[0]
+            log.info("Using Gemini model: %s", _MODEL)
+            return _MODEL
+    raise RuntimeError("No Gemini flash model available for this key")
+
+
 def _gemini(prompt, system, temperature, json_mode):
-    model = cfg()["llm"]["gemini_model"]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    global _MODEL
+    configured = cfg()["llm"].get("gemini_model", "auto")
+    model = _MODEL or (None if configured == "auto" else configured) or _pick_model()
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature, "maxOutputTokens": 20000,
-                                 "thinkingConfig": {"thinkingBudget": 1024}}}
+            "generationConfig": {"temperature": temperature, "maxOutputTokens": 16000}}
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
     if json_mode:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    r = requests.post(url, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=240)
+    r = requests.post(f"{_GBASE}/models/{model}:generateContent", headers=_gheaders(), json=body, timeout=240)
+    if r.status_code == 404 and configured != "auto":  # configured name is gone: switch to auto-discovery
+        _MODEL = None
+        configured_model = _pick_model()
+        r = requests.post(f"{_GBASE}/models/{configured_model}:generateContent", headers=_gheaders(), json=body, timeout=240)
+    if not r.ok:
+        log.warning("Gemini HTTP %s: %s", r.status_code, r.text[:300])
     r.raise_for_status()
+    _MODEL = _MODEL or model
     parts = r.json()["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 

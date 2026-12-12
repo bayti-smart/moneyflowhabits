@@ -17,7 +17,7 @@ long:
   review_pass: true      # second LLM pass that removes risky/unverifiable claims
 
 llm:
-  gemini_model: "gemini-2.5-flash"
+  gemini_model: "auto"
   groq_model: "llama-3.3-70b-versatile"
 
 upload:
