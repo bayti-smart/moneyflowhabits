@@ -22,7 +22,7 @@ def _download(url, path):
     return path
 
 
-def find_video(query, orientation, used, outdir, tag):
+def pexels_video(query, orientation, used, outdir, tag):
     if not os.environ.get("PEXELS_API_KEY"):
         return None
     for q in [query, " ".join(query.split()[-2:])] + random.sample(FALLBACKS, 1):
@@ -46,7 +46,7 @@ def find_video(query, orientation, used, outdir, tag):
     return None
 
 
-def find_photo(query, orientation, used, outdir, tag):
+def pexels_photo(query, orientation, used, outdir, tag):
     if not os.environ.get("PEXELS_API_KEY"):
         return None
     for q in [query, random.choice(FALLBACKS)]:
@@ -65,6 +65,66 @@ def find_photo(query, orientation, used, outdir, tag):
         except Exception as e:  # noqa
             log.warning("pexels photo '%s' failed: %s", q, str(e)[:150])
     return None
+
+
+PIX = "https://pixabay.com/api"
+
+
+def pixabay_video(query, orientation, used, outdir, tag):
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return None
+    for q in [query, " ".join(query.split()[-2:])] + random.sample(FALLBACKS, 1):
+        try:
+            r = requests.get(f"{PIX}/videos/", timeout=30,
+                             params={"key": key, "q": q[:100], "per_page": 20, "safesearch": "true"})
+            r.raise_for_status()
+            time.sleep(0.7)
+            hits = [h for h in r.json().get("hits", []) if h["id"] not in used and 3 <= h.get("duration", 0) <= 45]
+            if orientation == "portrait":  # few vertical clips exist; prefer them, otherwise centre-crop landscape
+                vert = [h for h in hits if h["videos"].get("large", {}).get("height", 0) > h["videos"].get("large", {}).get("width", 1)]
+                hits = vert or hits
+            if not hits:
+                continue
+            h = random.choice(hits[:6])
+            vf = next((h["videos"][k] for k in ("large", "medium", "small") if h["videos"].get(k, {}).get("url")), None)
+            if not vf:
+                continue
+            used.add(h["id"])
+            return _download(vf["url"], Path(outdir) / f"v{tag}.mp4")
+        except Exception as e:  # noqa
+            log.warning("pixabay video '%s' failed: %s", q, str(e)[:150])
+    return None
+
+
+def pixabay_photo(query, orientation, used, outdir, tag):
+    key = os.environ.get("PIXABAY_API_KEY")
+    if not key:
+        return None
+    for q in [query, random.choice(FALLBACKS)]:
+        try:
+            r = requests.get(f"{PIX}/", timeout=30,
+                             params={"key": key, "q": q[:100], "image_type": "photo", "per_page": 20, "safesearch": "true",
+                                     "orientation": "vertical" if orientation == "portrait" else "horizontal"})
+            r.raise_for_status()
+            time.sleep(0.7)
+            hits = [h for h in r.json().get("hits", []) if ("px", h["id"]) not in used]
+            if not hits:
+                continue
+            h = random.choice(hits[:8])
+            used.add(("px", h["id"]))
+            return _download(h["largeImageURL"], Path(outdir) / f"p{tag}.jpg")
+        except Exception as e:  # noqa
+            log.warning("pixabay photo '%s' failed: %s", q, str(e)[:150])
+    return None
+
+
+def find_video(query, orientation, used, outdir, tag):
+    return pixabay_video(query, orientation, used, outdir, tag) or pexels_video(query, orientation, used, outdir, tag)
+
+
+def find_photo(query, orientation, used, outdir, tag):
+    return pixabay_photo(query, orientation, used, outdir, tag) or pexels_photo(query, orientation, used, outdir, tag)
 
 
 def gradient(W, H, path, seed=None):

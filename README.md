@@ -22,7 +22,7 @@
 2. أضف الأسرار في Settings → Secrets and variables → Actions:
    - `GEMINI_API_KEY` (aistudio.google.com — مجاني)
    - `GROQ_API_KEY` (اختياري، احتياطي)
-   - `PEXELS_API_KEY` (pexels.com/api — مجاني)
+   - `PIXABAY_API_KEY` (pixabay.com/api/docs — مجاني) و/أو `PEXELS_API_KEY`
    - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`
 3. للحصول على `YT_REFRESH_TOKEN`: شغّل على جهازك `python scripts/get_refresh_token.py` واختر **القناة الجديدة**.
 4. Settings → Actions → General → Workflow permissions → **Read and write**.
