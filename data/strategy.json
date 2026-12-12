@@ -1,0 +1,52 @@
+{
+  "epsilon": 0.45,
+  "guidelines": [
+    "The very first sentence is the hook. No greetings, no channel intro, no 'in this video'.",
+    "Use concrete, relatable hypothetical numbers (e.g. 'imagine you earn $4,000 a month').",
+    "One idea per beat. Sentences under 16 words. Conversational, second person.",
+    "Create curiosity gaps: tease what's coming, then pay it off."
+  ],
+  "banned_topics": [],
+  "arms": {
+    "short": {
+      "hook_style": ["question", "bold_claim", "mistake_callout", "story_open", "contrarian"],
+      "category": ["rich_habits", "money_mistakes", "saving_budgeting", "investing_basics", "money_psychology", "book_lessons", "side_income", "wealth_myths"],
+      "voice": ["en-US-AndrewNeural", "en-US-BrianNeural", "en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-AriaNeural", "en-US-JennyNeural"],
+      "voice_rate": ["+0%", "+8%", "+15%"],
+      "visual_style": ["stock_footage", "photo_pan", "kinetic_gradient", "mixed"],
+      "caption_words": [2, 3, 4],
+      "music": ["on", "off"],
+      "publish_hour": [11, 12, 15, 18, 19]
+    },
+    "long": {
+      "hook_style": ["question", "bold_claim", "mistake_callout", "story_open", "contrarian"],
+      "category": ["rich_habits", "money_mistakes", "saving_budgeting", "investing_basics", "money_psychology", "book_lessons", "side_income", "wealth_myths"],
+      "voice": ["en-US-AndrewNeural", "en-US-BrianNeural", "en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-AriaNeural", "en-US-JennyNeural"],
+      "voice_rate": ["-3%", "+0%", "+6%"],
+      "visual_style": ["stock_footage", "photo_pan", "mixed"],
+      "title_style": ["number_list", "curiosity_gap", "warning", "how_to"],
+      "thumb_style": ["yellow_black", "white_red", "cyan_dark"],
+      "music": ["on", "off"],
+      "publish_hour": [15, 16, 17, 18, 19, 20]
+    }
+  },
+  "arm_notes": {
+    "hook_style:question": "Open with a sharp question the viewer instantly answers in their head.",
+    "hook_style:bold_claim": "Open with a bold, specific, defensible claim that challenges common belief.",
+    "hook_style:mistake_callout": "Open by calling out a common money mistake the viewer is probably making right now.",
+    "hook_style:story_open": "Open mid-scene with a tiny hypothetical story about one person and their money.",
+    "hook_style:contrarian": "Open by attacking a popular piece of money advice and promising the real reason.",
+    "title_style:number_list": "Title with a number: '7 Money Habits That ...'",
+    "title_style:curiosity_gap": "Title that teases an outcome without giving it away.",
+    "title_style:warning": "Title as a warning: 'Stop Doing This With Your Money'.",
+    "title_style:how_to": "Title as a practical how-to promise.",
+    "category:rich_habits": "Daily habits and thinking patterns of financially successful people.",
+    "category:money_mistakes": "Common financial mistakes and how to avoid them.",
+    "category:saving_budgeting": "Saving, budgeting and spending systems for beginners.",
+    "category:investing_basics": "Investing fundamentals for beginners (no specific picks, no return promises).",
+    "category:money_psychology": "Behavioral psychology of money: biases, scarcity, lifestyle creep.",
+    "category:book_lessons": "Lessons from famous personal finance books (only well-known, accurate points).",
+    "category:side_income": "Realistic income-building ideas, honest about effort and risk.",
+    "category:wealth_myths": "Debunking widespread money and wealth myths."
+  }
+}

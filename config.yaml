@@ -1,0 +1,25 @@
+channel:
+  name: "MoneyFlowHabits"
+  niche: "money psychology, wealth habits and personal finance for beginners (US audience)"
+  timezone: "America/New_York"
+
+short:
+  width: 1080
+  height: 1920
+  min_words: 100
+  max_words: 145
+
+long:
+  width: 1920
+  height: 1080
+  min_words: 1250
+  max_words: 1600
+  review_pass: true      # second LLM pass that removes risky/unverifiable claims
+
+llm:
+  gemini_model: "gemini-2.5-flash"
+  groq_model: "llama-3.3-70b-versatile"
+
+upload:
+  category_id: "27"      # Education
+  disclaimer: "This channel is for educational purposes only and is not financial advice. Always do your own research or talk to a licensed professional before making financial decisions."
