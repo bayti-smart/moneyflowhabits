@@ -40,7 +40,8 @@ jobs:
           python -m src.pipeline --kind long $FLAG || (sleep 90 && python -m src.pipeline --kind long $FLAG)
       - name: Save state
         if: github.event.inputs.upload != 'false'
-        run: ./scripts/commit_state.sh "long video: $(date -u +%F)"
+        run: |
+          ./scripts/commit_state.sh "long video: $(date -u +%F)"
       - name: Test artifact
         if: github.event.inputs.upload == 'false'
         uses: actions/upload-artifact@v4
@@ -51,4 +52,5 @@ jobs:
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "long pipeline failed $(date -u +%F)" --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
+        run: |
+          gh issue create --title "long pipeline failed $(date -u +%F)" --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
