@@ -12,7 +12,7 @@ def _gemini(prompt, system, temperature, json_mode):
         body["systemInstruction"] = {"parts": [{"text": system}]}
     if json_mode:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    r = requests.post(url, params={"key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=240)
+    r = requests.post(url, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, json=body, timeout=240)
     r.raise_for_status()
     parts = r.json()["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
