@@ -37,7 +37,8 @@ jobs:
         run: |
           FLAG=""
           if [ "${{ github.event.inputs.upload }}" = "false" ]; then FLAG="--no-upload"; fi
-          python -m src.pipeline --kind long $FLAG || (sleep 90 && python -m src.pipeline --kind long $FLAG)
+          set -o pipefail
+          ( python -m src.pipeline --kind long $FLAG || (sleep 90 && python -m src.pipeline --kind long $FLAG) ) 2>&1 | tee run.log
       - name: Save state
         if: github.event.inputs.upload != 'false'
         run: |
@@ -53,4 +54,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create --title "long pipeline failed $(date -u +%F)" --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
+          { echo 'Run: '$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID; echo; echo '```'; tail -n 70 run.log 2>/dev/null | cut -c1-400; echo '```'; } > body.md
+          gh issue create --title "long pipeline failed $(date -u +%F)" --body-file body.md || true
