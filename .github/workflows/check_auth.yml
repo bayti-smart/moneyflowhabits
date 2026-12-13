@@ -27,6 +27,12 @@ jobs:
           c = yt.channels().list(part="snippet,statistics", mine=True).execute()
           for i in c.get("items", []):
               print("CHANNEL:", i["snippet"]["title"], i["snippet"].get("customUrl"), i["statistics"])
+          import glob, json
+          ids = [json.load(open(f))["youtube_id"] for f in glob.glob("data/videos/*.json")]
+          if ids:
+              r = yt.videos().list(part="status,snippet", id=",".join(ids[-10:])).execute()
+              for v in r.get("items", []):
+                  print("VIDEO:", v["id"], v["snippet"]["title"], v["status"])
           try:
               ya = uploader.analytics()
               r = ya.reports().query(ids="channel==MINE", startDate="2026-11-01", endDate="2026-12-10", metrics="views").execute()
