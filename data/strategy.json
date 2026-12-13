@@ -9,25 +9,131 @@
   "banned_topics": [],
   "arms": {
     "short": {
-      "hook_style": ["question", "bold_claim", "mistake_callout", "story_open", "contrarian"],
-      "category": ["rich_habits", "money_mistakes", "saving_budgeting", "investing_basics", "money_psychology", "book_lessons", "side_income", "wealth_myths"],
-      "voice": ["en-US-AndrewNeural", "en-US-BrianNeural", "en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-AriaNeural", "en-US-JennyNeural"],
-      "voice_rate": ["+0%", "+8%", "+15%"],
-      "visual_style": ["stock_footage", "photo_pan", "kinetic_gradient", "mixed"],
-      "caption_words": [2, 3, 4],
-      "music": ["on", "off"],
-      "publish_hour": [11, 12, 15, 18, 19]
+      "hook_style": [
+        "question",
+        "bold_claim",
+        "mistake_callout",
+        "story_open",
+        "contrarian"
+      ],
+      "category": [
+        "rich_habits",
+        "money_mistakes",
+        "saving_budgeting",
+        "investing_basics",
+        "money_psychology",
+        "book_lessons",
+        "side_income",
+        "wealth_myths"
+      ],
+      "voice": [
+        "en-US-AndrewNeural",
+        "en-US-BrianNeural",
+        "en-US-GuyNeural",
+        "en-US-ChristopherNeural",
+        "en-US-AriaNeural",
+        "en-US-JennyNeural"
+      ],
+      "voice_rate": [
+        "+0%",
+        "+8%",
+        "+15%"
+      ],
+      "visual_style": [
+        "stock_footage",
+        "photo_pan",
+        "kinetic_gradient",
+        "mixed"
+      ],
+      "caption_words": [
+        2,
+        3,
+        4
+      ],
+      "music": [
+        "on",
+        "off"
+      ],
+      "publish_hour": [
+        11,
+        12,
+        15,
+        18,
+        19
+      ],
+      "data_scenes": [
+        "many",
+        "few"
+      ]
     },
     "long": {
-      "hook_style": ["question", "bold_claim", "mistake_callout", "story_open", "contrarian"],
-      "category": ["rich_habits", "money_mistakes", "saving_budgeting", "investing_basics", "money_psychology", "book_lessons", "side_income", "wealth_myths"],
-      "voice": ["en-US-AndrewNeural", "en-US-BrianNeural", "en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-AriaNeural", "en-US-JennyNeural"],
-      "voice_rate": ["-3%", "+0%", "+6%"],
-      "visual_style": ["stock_footage", "photo_pan", "mixed"],
-      "title_style": ["number_list", "curiosity_gap", "warning", "how_to"],
-      "thumb_style": ["yellow_black", "white_red", "cyan_dark"],
-      "music": ["on", "off"],
-      "publish_hour": [15, 16, 17, 18, 19, 20]
+      "hook_style": [
+        "question",
+        "bold_claim",
+        "mistake_callout",
+        "story_open",
+        "contrarian"
+      ],
+      "category": [
+        "rich_habits",
+        "money_mistakes",
+        "saving_budgeting",
+        "investing_basics",
+        "money_psychology",
+        "book_lessons",
+        "side_income",
+        "wealth_myths"
+      ],
+      "voice": [
+        "en-US-AndrewNeural",
+        "en-US-BrianNeural",
+        "en-US-GuyNeural",
+        "en-US-ChristopherNeural",
+        "en-US-AriaNeural",
+        "en-US-JennyNeural"
+      ],
+      "voice_rate": [
+        "-3%",
+        "+0%",
+        "+6%"
+      ],
+      "visual_style": [
+        "stock_footage",
+        "photo_pan",
+        "mixed"
+      ],
+      "title_style": [
+        "number_list",
+        "curiosity_gap",
+        "warning",
+        "how_to"
+      ],
+      "thumb_style": [
+        "yellow_black",
+        "white_red",
+        "cyan_dark"
+      ],
+      "music": [
+        "on",
+        "off"
+      ],
+      "publish_hour": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "data_scenes": [
+        "many",
+        "few"
+      ],
+      "caption_words": [
+        4,
+        5,
+        6
+      ]
     }
   },
   "arm_notes": {

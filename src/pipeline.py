@@ -35,7 +35,8 @@ def main():
     wd.mkdir(parents=True, exist_ok=True)
 
     audio = tts.synth(script["beats"], attrs["voice"], attrs["voice_rate"], wd)
-    vis = visuals.pick_visuals(script["beats"], attrs["visual_style"], kind, W, H, wd)
+    gap = 0.08 if kind == "short" else 0.18
+    vis = visuals.pick_visuals(script["beats"], attrs["visual_style"], kind, W, H, wd, durations=[d + gap for _, d in audio])
     mp4, used_music = render.render(kind, script["beats"], vis, audio, W, H, wd,
                                     cap_words=attrs.get("caption_words", 3), music=attrs["music"] == "on")
     attrs["music"] = "on" if used_music else "off"

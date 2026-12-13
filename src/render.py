@@ -38,7 +38,7 @@ def make_overlay(text, W, H, path, kind):
         bw = max(d.textlength(l, font=f) for l in lines) + 70
         bh = lh * len(lines) + 40
         x0 = (W - bw) / 2 if kind == "short" else int(W * 0.06)
-        y0 = int(H * 0.15) if kind == "short" else int(H * 0.74)
+        y0 = int(H * 0.15) if kind == "short" else int(H * 0.07)
         d.rounded_rectangle([x0, y0, x0 + bw, y0 + bh], radius=26, fill=(0, 0, 0, 175))
         for i, l in enumerate(lines):
             d.text((x0 + 35, y0 + 20 + i * lh), l, font=f, fill=(255, 212, 0, 255))
@@ -50,15 +50,24 @@ def ts(t):
     return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
 
 
-def write_ass(text, dur, n, W, H, path):
+def write_ass(text, dur, n, W, H, path, kind="short"):
+    """Word-by-word highlight captions: the spoken word turns gold, the rest stay white."""
     words = re.sub(r"[{}\\]", "", text).split()
-    cs = [" ".join(words[i:i + n]) for i in range(0, len(words), n)]
-    wts = [len(c) + 1 for c in cs]
-    tot, t, ev = sum(wts), 0.0, []
-    for c, w in zip(cs, wts):
-        d = dur * w / tot
-        ev.append(f"Dialogue: 0,{ts(t)},{ts(t + d)},Default,,0,0,0,,{c.upper()}")
-        t += d
+    chunks = [words[i:i + n] for i in range(0, len(words), n)]
+    tot = sum(len(w) + 1 for w in words) or 1
+    t, ev = 0.0, []
+    for ch in chunks:
+        for j, w in enumerate(ch):
+            d = dur * (len(w) + 1) / tot
+            parts = []
+            for k, x in enumerate(ch):
+                x = x.upper() if kind == "short" else x
+                parts.append("{\\c&H00D4FF&}" + x + "{\\c&HFFFFFF&}" if k == j else x)
+            ev.append(f"Dialogue: 0,{ts(t)},{ts(t + d)},Default,,0,0,0,,{' '.join(parts)}")
+            t += d
+    size = int(W * 0.078) if kind == "short" else int(H * 0.056)
+    outline = 7 if kind == "short" else 5
+    margin = int(H * 0.27) if kind == "short" else int(H * 0.07)
     hdr = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -66,7 +75,7 @@ PlayResY: {H}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,DejaVu Sans,{int(W * 0.078)},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,60,60,{int(H * 0.27)},1
+Style: Default,DejaVu Sans,{size},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{outline},2,2,80,80,{margin},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -84,15 +93,16 @@ def run(cmd, cwd):
 def beat_clip(i, beat, vis, audio, adur, gap, W, H, kind, cap_words, wd):
     T = adur + gap
     ov = f"ov{i:03d}.png"
-    make_overlay(beat.get("on_screen_text", ""), W, H, wd / ov, kind)
-    use_caps = kind == "short" and cap_words
+    is_viz = bool(vis.get("viz"))
+    make_overlay("" if is_viz else beat.get("on_screen_text", ""), W, H, wd / ov, kind)
+    use_caps = bool(cap_words)
     if use_caps:
-        write_ass(beat["narration"], adur, cap_words, W, H, wd / f"cap{i:03d}.ass")
+        write_ass(beat["narration"], adur, cap_words, W, H, wd / f"cap{i:03d}.ass", kind)
     inp = []
     if vis["type"] == "video":
         inp += ["-stream_loop", "-1", "-i", str(Path(vis["path"]).resolve())]
         base = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-                f"fps=30,setsar=1,eq=brightness=-0.07:saturation=1.08[bg]")
+                f"fps=30,setsar=1" + ("" if is_viz else ",eq=brightness=-0.07:saturation=1.08") + "[bg]")
     else:
         inp += ["-loop", "1", "-framerate", "30", "-i", str(Path(vis["path"]).resolve())]
         x = "(iw-ow)*t/%.3f" % T if random.random() < 0.5 else "(iw-ow)*(1-t/%.3f)" % T

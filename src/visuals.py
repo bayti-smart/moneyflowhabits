@@ -144,11 +144,20 @@ def gradient(W, H, path, seed=None):
     return path
 
 
-def pick_visuals(beats, style, kind, W, H, outdir):
+def pick_visuals(beats, style, kind, W, H, outdir, durations=None):
     orient = "portrait" if kind == "short" else "landscape"
     used, out = set(), []
     for i, b in enumerate(beats):
         q = b["visual_query"]
+        if b.get("viz") and durations:
+            try:
+                from . import viz
+                path = Path(outdir) / f"viz{i:03d}.mp4"
+                viz.render(b["viz"], durations[i], W, H, kind, path)
+                out.append({"type": "video", "path": str(path), "viz": True})
+                continue
+            except Exception as e:  # noqa
+                log.warning("viz beat %d failed (%s); using stock visual", i, str(e)[:120])
         s = style
         if style == "mixed":
             s = "stock_footage" if i % 2 == 0 else "photo_pan"

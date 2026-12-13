@@ -12,7 +12,13 @@ RULES = """HARD RULES
 - Spoken English: short sentences, contractions, second person. No greetings like "welcome back", no "in this video".
 - Narration is plain text for a TTS engine: no emojis, no markdown, no stage directions, no hashtags.
 - visual_query: 2-4 words describing LITERAL, filmable stock footage (e.g. "person counting cash", "city skyline night", "empty wallet"). Never abstract ideas.
-- on_screen_text: max 5 words, ALL the key phrase only, or "" (use it on roughly 1 in 3 beats)."""
+- on_screen_text: max 5 words, ALL the key phrase only, or "" (use it on roughly 1 in 3 beats).
+- viz: optional animated DATA SCENE shown instead of stock footage (viewers love charts). Otherwise null. Allowed shapes:
+  {"type":"line","title":"WHAT $200 A MONTH BECOMES","compound":{"monthly":200,"rate":7,"years":30}}   <- preferred for growth/saving/investing topics, numbers are computed for you
+  {"type":"line","title":"...","prefix":"$","x_labels":["Month 1","Month 12"],"series":[{"name":"Plan A","values":[8-12 numbers]},{"name":"Plan B","values":[...]}]}
+  {"type":"bar","title":"...","prefix":"$","suffix":"","bars":[{"label":"Rent","value":1500}, ... 3-5 bars]}
+  {"type":"counter","title":"...","label":"saved in one year","prefix":"$","value":2400}
+  All viz numbers must be clearly hypothetical or simple arithmetic from a stated example. NEVER present them as real statistics. The narration of a viz beat must explain what the viewer is seeing."""
 
 SCHEMA = """{
  "title": "...",
@@ -20,7 +26,7 @@ SCHEMA = """{
  "description": "...",
  "tags": ["...", "..."],
  "thumb_text": "2-4 WORDS",
- "beats": [ {"narration": "...", "visual_query": "...", "on_screen_text": ""} ]
+ "beats": [ {"narration": "...", "visual_query": "...", "on_screen_text": "", "viz": null} ]
 }"""
 
 
@@ -36,6 +42,7 @@ def build_prompt(kind, attrs, strat, ideas, recent, c):
     common = f"""Channel niche: {c['channel']['niche']}
 Category for this video: {_note(strat, 'category', attrs['category'])}
 Hook style: {_note(strat, 'hook_style', attrs['hook_style'])}
+Data scenes (viz): use {("3-4" if attrs.get("data_scenes") == "many" else "1-2") if kind == "short" else ("10-14" if attrs.get("data_scenes") == "many" else "5-7")} beats with a viz, vary the types
 Real search phrases people type on YouTube (pick the best fit, or something close; primary_keyword must be close to one):
 {chr(10).join('- ' + i for i in ideas)}
 Recent titles (do NOT repeat these topics or angles):
@@ -93,6 +100,7 @@ def write(kind, attrs, strat, ideas, recent):
         b["narration"] = clean(b["narration"])
         b["on_screen_text"] = clean(b.get("on_screen_text", ""))[:40]
         b["visual_query"] = clean(b.get("visual_query", "")) or "money"
+        b["viz"] = b["viz"] if isinstance(b.get("viz"), dict) else None
     script["title"] = clean(script["title"])[:100]
     script["thumb_text"] = clean(script.get("thumb_text", "")).upper()
     script["tags"] = [clean(t) for t in script.get("tags", [])][:20]
