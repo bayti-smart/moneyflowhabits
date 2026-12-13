@@ -10,6 +10,7 @@ RULES = """HARD RULES
 - NEVER invent statistics, studies, quotes, named people or company facts. Use only widely known, verifiable facts; otherwise use clearly hypothetical examples ("imagine someone earning $4,000 a month").
 - No promises of returns, no specific stock/crypto picks, no get-rich-quick claims. Educational tone.
 - Spoken English: short sentences, contractions, second person. No greetings like "welcome back", no "in this video".
+- NEVER use religious symbols or places of worship in visuals or on-screen text (no crosses, churches, mosques, temples, praying, etc.). Keep visual_query strictly secular and neutral.
 - Narration is plain text for a TTS engine: no emojis, no markdown, no stage directions, no hashtags.
 - visual_query: 2-4 words describing LITERAL, filmable stock footage (e.g. "person counting cash", "city skyline night", "empty wallet"). Never abstract ideas.
 - on_screen_text: max 5 words, ALL the key phrase only, or "" (use it on roughly 1 in 3 beats).

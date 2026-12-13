@@ -1,9 +1,16 @@
-import os, random, time, requests
+import os, re, random, time, requests
 from pathlib import Path
 from PIL import Image, ImageDraw
 from .common import log
 
 API = "https://api.pexels.com"
+# Permanent rule: never use religious symbols / places of worship in any visual.
+_BLOCK = re.compile(r"(cross|crucif|church|cathedral|chapel|christ|jesus|bible|relig|prayer|praying|pray\b|mosque|temple|altar|monk|nun\b|priest|pastor|rosary|angel|cemetery|grave|tomb|gothic|stained.?glass|worship|holy|spiritual|sacred|vatican|synagogue|shrine|halo)", re.I)
+
+
+def blocked(*texts):
+    return bool(_BLOCK.search(" ".join(str(t) for t in texts if t)))
+
 FALLBACKS = ["coins stack", "city street", "office desk", "person walking", "laptop typing", "cash money"]
 PALETTES = [((10, 20, 60), (0, 140, 150)), ((40, 10, 70), (220, 60, 120)), ((10, 10, 10), (190, 150, 40)),
             ((5, 40, 30), (40, 180, 120)), ((20, 20, 50), (90, 90, 220)), ((60, 10, 10), (230, 120, 40))]
@@ -30,7 +37,7 @@ def pexels_video(query, orientation, used, outdir, tag):
             r = requests.get(f"{API}/videos/search", headers=_h(), timeout=30,
                              params={"query": q, "orientation": orientation, "per_page": 15, "size": "medium"})
             r.raise_for_status()
-            vids = [v for v in r.json().get("videos", []) if v["id"] not in used and v["duration"] <= 45]
+            vids = [v for v in r.json().get("videos", []) if v["id"] not in used and v["duration"] <= 45 and not blocked(v.get("url"), v.get("tags"))]
             if not vids:
                 continue
             v = random.choice(vids[:6])
@@ -54,7 +61,7 @@ def pexels_photo(query, orientation, used, outdir, tag):
             r = requests.get(f"{API}/v1/search", headers=_h(), timeout=30,
                              params={"query": q, "orientation": orientation, "per_page": 15})
             r.raise_for_status()
-            ph = [p for p in r.json().get("photos", []) if ("p", p["id"]) not in used]
+            ph = [p for p in r.json().get("photos", []) if ("p", p["id"]) not in used and not blocked(p.get("alt"), p.get("url"))]
             if not ph:
                 continue
             p = random.choice(ph[:8])
@@ -80,7 +87,7 @@ def pixabay_video(query, orientation, used, outdir, tag):
                              params={"key": key, "q": q[:100], "per_page": 20, "safesearch": "true"})
             r.raise_for_status()
             time.sleep(0.7)
-            hits = [h for h in r.json().get("hits", []) if h["id"] not in used and 3 <= h.get("duration", 0) <= 45]
+            hits = [h for h in r.json().get("hits", []) if h["id"] not in used and 3 <= h.get("duration", 0) <= 45 and not blocked(h.get("tags"), h.get("pageURL"))]
             if orientation == "portrait":  # few vertical clips exist; prefer them, otherwise centre-crop landscape
                 vert = [h for h in hits if h["videos"].get("large", {}).get("height", 0) > h["videos"].get("large", {}).get("width", 1)]
                 hits = vert or hits
@@ -108,7 +115,7 @@ def pixabay_photo(query, orientation, used, outdir, tag):
                                      "orientation": "vertical" if orientation == "portrait" else "horizontal"})
             r.raise_for_status()
             time.sleep(0.7)
-            hits = [h for h in r.json().get("hits", []) if ("px", h["id"]) not in used]
+            hits = [h for h in r.json().get("hits", []) if ("px", h["id"]) not in used and not blocked(h.get("tags"), h.get("pageURL"))]
             if not hits:
                 continue
             h = random.choice(hits[:8])
@@ -149,6 +156,8 @@ def pick_visuals(beats, style, kind, W, H, outdir, durations=None):
     used, out = set(), []
     for i, b in enumerate(beats):
         q = b["visual_query"]
+        if blocked(q):
+            q = "money"
         if b.get("viz") and durations:
             try:
                 from . import viz
