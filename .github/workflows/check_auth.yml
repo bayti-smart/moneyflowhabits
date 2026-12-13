@@ -1,0 +1,42 @@
+name: Check YouTube Auth
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Test token
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python - > auth.log 2>&1 <<'PY' || true
+          from src import uploader
+          yt = uploader.youtube()
+          c = yt.channels().list(part="snippet,statistics", mine=True).execute()
+          for i in c.get("items", []):
+              print("CHANNEL:", i["snippet"]["title"], i["snippet"].get("customUrl"), i["statistics"])
+          try:
+              ya = uploader.analytics()
+              r = ya.reports().query(ids="channel==MINE", startDate="2026-11-01", endDate="2026-12-10", metrics="views").execute()
+              print("ANALYTICS OK")
+          except Exception as e:
+              print("ANALYTICS ERR:", str(e)[:300])
+          PY
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo '```'; cat auth.log | tail -n 30 | cut -c1-500; echo '```'; } > body.md
+          gh issue create --title "auth check $(date -u +%F-%H%M)" --body-file body.md || true
