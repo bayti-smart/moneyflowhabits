@@ -53,6 +53,13 @@ jobs:
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
-          { echo 'Run: '$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID; echo; echo '```'; tail -n 70 run.log 2>/dev/null | cut -c1-400; echo '```'; } > body.md
+          { echo 'Run: '$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID; echo; echo '```'; tail -n 70 run.log 2>/dev/null | cut -c1-400 | python scripts/redact.py; echo '```'; } > body.md
           gh issue create --title "long pipeline failed $(date -u +%F)" --body-file body.md || true

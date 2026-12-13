@@ -26,10 +26,11 @@
     "visual_style": "mixed",
     "caption_words": 4,
     "music": "off",
-    "publish_hour": 19,
-    "data_scenes": "few"
+    "data_scenes": "few",
+    "publish_hour_b": 19
   },
   "metrics": null,
   "score": null,
-  "final": false
+  "final": false,
+  "slot": "b"
 }

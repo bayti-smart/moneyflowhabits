@@ -44,5 +44,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          { echo '```'; cat auth.log | tail -n 30 | cut -c1-500; echo '```'; } > body.md
+          { echo '```'; cat auth.log | tail -n 30 | cut -c1-500 | python scripts/redact.py; echo '```'; } > body.md
           gh issue create --title "auth check $(date -u +%F-%H%M)" --body-file body.md || true

@@ -54,16 +54,21 @@
         "on",
         "off"
       ],
-      "publish_hour": [
-        11,
-        12,
-        15,
-        18,
-        19
-      ],
       "data_scenes": [
         "many",
         "few"
+      ],
+      "publish_hour_a": [
+        11,
+        12,
+        13,
+        15
+      ],
+      "publish_hour_b": [
+        18,
+        19,
+        20,
+        21
       ]
     },
     "long": {

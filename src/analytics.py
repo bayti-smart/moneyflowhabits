@@ -39,7 +39,7 @@ def compute_scores(videos):
             return {"views": views, "avp": m.get("averageViewPercentage"),
                     "subs": (m.get("subscribersGained", 0) / views * 1000) if views else 0,
                     "ctr": m.get("videoThumbnailImpressionsClickRate"),
-                    "rpm": (m.get("estimatedRevenue", 0) / views * 1000) if views and m.get("estimatedRevenue") else None}
+                    "rpm": m.get("rpm")}
         comps = {id(v): comp(v) for v in vs}
         weights = {"short": {"views": .4, "avp": .35, "subs": .25},
                    "long": {"views": .3, "avp": .3, "subs": .15, "ctr": .25}}[kind]
@@ -77,6 +77,9 @@ def collect_videos(ya, videos):
                 m.update(_row(_q(ya, metrics=extra, **kw)))
             except HttpError:
                 pass
+        rev = m.pop("estimatedRevenue", None)  # never keep absolute revenue in the (public) repo
+        if rev and m.get("views"):
+            m["rpm"] = round(rev / m["views"] * 1000, 2)
         v["metrics"], v["metrics_end"] = m, end.isoformat()
         v["final"] = age >= 8
         save_video(v)

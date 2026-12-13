@@ -1,12 +1,42 @@
-import json, logging, datetime as dt
+import json, logging, os, sys, traceback, datetime as dt
 from pathlib import Path
+import re
 from zoneinfo import ZoneInfo
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 VIDEOS = DATA / "videos"
+SECRET_ENV = ("GEMINI_API_KEY", "GROQ_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY",
+              "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+
+
+def redact(text):
+    for k in SECRET_ENV:
+        v = os.environ.get(k)
+        if v and len(v) > 6:
+            text = text.replace(v, "***")
+    return re.sub(r"([?&](?:key|api_key|token|access_token)=)[^&\s'\"]+", r"\1***", text)
+
+
+class _Redact(logging.Filter):
+    def filter(self, record):
+        record.msg = redact(record.getMessage())
+        record.args = ()
+        return True
+
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+logging.getLogger().addFilter(_Redact())
+for _h in logging.getLogger().handlers:
+    _h.addFilter(_Redact())
+
+
+def _hook(t, v, tb):
+    sys.stderr.write(redact("".join(traceback.format_exception(t, v, tb))))
+
+
+sys.excepthook = _hook
 log = logging.getLogger("moneyflow")
 
 

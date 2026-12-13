@@ -16,11 +16,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kind", choices=["short", "long"], required=True)
     ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--slot", choices=["a", "b"], default="a", help="short slot: a=midday, b=evening")
     a = ap.parse_args()
     kind, c = a.kind, cfg()
     strat = load_json("strategy.json", {})
     arms, eps = strat["arms"][kind], strat.get("epsilon", 0.4)
-    attrs = {dim: bandit.pick(kind, dim, vals, eps) for dim, vals in arms.items()}
+    attrs = {dim: bandit.pick(kind, dim, vals, eps) for dim, vals in arms.items()
+             if not (dim.startswith("publish_hour_") and dim != f"publish_hour_{a.slot}")}
+    hour = attrs.get("publish_hour", attrs.get(f"publish_hour_{a.slot}"))
     log.info("experiment attrs: %s", attrs)
 
     vids = load_videos()
@@ -48,7 +51,7 @@ def main():
         thumb = thumbnail.make(script["thumb_text"], script["primary_keyword"], attrs["thumb_style"], wd)
 
     taken = {v.get("publish_at") for v in vids}
-    publish_at, local = next_slot(attrs["publish_hour"], taken, c["channel"]["timezone"])
+    publish_at, local = next_slot(hour, taken, c["channel"]["timezone"])
     log.info("publish slot: %s (%s)", publish_at, local.isoformat())
 
     if a.no_upload:
@@ -62,7 +65,7 @@ def main():
     from . import uploader
     yid = uploader.upload(mp4, script["title"], build_description(kind, script, c), script["tags"], publish_at, thumb)
     save_video({
-        "key": f"{stamp}_{kind}", "kind": kind, "youtube_id": yid, "title": script["title"],
+        "key": f"{stamp}_{kind}" + (a.slot if kind == "short" else ""), "kind": kind, "slot": a.slot if kind == "short" else None, "youtube_id": yid, "title": script["title"],
         "primary_keyword": script["primary_keyword"], "tags": script["tags"],
         "publish_at": publish_at, "created_at": now_utc().isoformat(),
         "words": script_writer.words(script), "duration_s": round(total, 1),
