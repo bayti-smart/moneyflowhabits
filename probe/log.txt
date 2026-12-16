@@ -1,6 +1,1 @@
-GEMINI image-capable models: ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image']
-FAIL gemini gemini-2.5-flash-image HTTP Error 429: Too Many Requests b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do'
-FAIL gemini gemini-3-pro-image-preview HTTP Error 429: Too Many Requests b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do'
-FAIL gemini gemini-3-pro-image HTTP Error 429: Too Many Requests b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do'
-OK pollinations_flux 68484 bytes 4 s
-FAIL pollinations_default HTTP Error 402: Payment Required
+horde FAIL HTTP Error 403: Forbidden b'error code: 1010\n'
