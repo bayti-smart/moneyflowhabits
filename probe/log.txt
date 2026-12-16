@@ -1,3 +1,0 @@
-OK flux-2-klein-4b 530372 bytes 2.8 s
-OK flux-2-klein-9b 380018 bytes 2.5 s
-OK flux-2-dev 661174 bytes 9.1 s
