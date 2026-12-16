@@ -1,0 +1,21 @@
+name: Probe Cloudflare images
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python3 scripts/probe_cf.py
+      - name: Commit samples
+        run: |
+          git config user.name probe; git config user.email probe@users.noreply.github.com
+          git add -f probe; git commit -qm "probe samples" || exit 0
+          git pull -q --rebase origin main; git push origin HEAD:main
