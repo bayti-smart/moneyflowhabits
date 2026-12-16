@@ -5,7 +5,7 @@ PROMPT = ("isometric cutaway illustration of a suburban house driveway showing c
           "game-asset style 3D render, no text, no letters, vertical composition")
 log = []
 def say(*a): print(*a, flush=True); log.append(" ".join(str(x) for x in a))
-H = {"apikey": "0000000000", "Client-Agent": "smartprobe:1.0:anon", "Content-Type": "application/json"}
+H = {"User-Agent": "Mozilla/5.0 (compatible; smartprobe/1.0)", "apikey": "0000000000", "Client-Agent": "smartprobe:1.0:anon", "Content-Type": "application/json"}
 def call(url, body=None):
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=H)
     return json.load(urllib.request.urlopen(req, timeout=60))
