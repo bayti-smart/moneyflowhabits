@@ -1,39 +1,33 @@
-import os, json, base64, urllib.request, urllib.parse, time
+import os, json, urllib.request, time
 os.makedirs("probe", exist_ok=True)
 PROMPT = ("isometric cutaway illustration of a suburban house driveway showing construction layers: concrete slab on top, "
           "steel rebar mesh, crushed gravel base, soil below; vibrant colors, clean bold outlines, soft shadows, "
           "game-asset style 3D render, no text, no letters, vertical composition")
 log = []
 def say(*a): print(*a, flush=True); log.append(" ".join(str(x) for x in a))
-
-key = os.environ.get("GEMINI_API_KEY", "")
-def g(path, body=None):
-    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/" + path,
-        data=json.dumps(body).encode() if body else None, headers={"x-goog-api-key": key, "Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(req, timeout=120))
+H = {"apikey": "0000000000", "Client-Agent": "smartprobe:1.0:anon", "Content-Type": "application/json"}
+def call(url, body=None):
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=H)
+    return json.load(urllib.request.urlopen(req, timeout=60))
 try:
-    models = [m["name"].split("/")[-1] for m in g("models?pageSize=200")["models"]]
-    imgm = [m for m in models if "image" in m and "embed" not in m]
-    say("GEMINI image-capable models:", imgm)
-    for m in imgm[:3]:
-        try:
-            r = g(f"models/{m}:generateContent", {"contents": [{"parts": [{"text": PROMPT}]}], "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]}})
-            for p in r["candidates"][0]["content"]["parts"]:
-                if "inlineData" in p:
-                    open(f"probe/gemini_{m}.png", "wb").write(base64.b64decode(p["inlineData"]["data"])); say("OK gemini", m); break
-            else: say("NO IMAGE part", m)
-        except Exception as e:
-            body = getattr(e, "read", lambda: b"")()[:200]
-            say("FAIL gemini", m, str(e)[:80], body)
+    models = call("https://aihorde.net/api/v2/status/models?type=image&min_count=1")
+    top = sorted(models, key=lambda m: -m["count"])[:10]
+    say("HORDE top models:", [(m["name"], m["count"], m.get("queued")) for m in top])
+    pick = next((m["name"] for m in top if "flux" in m["name"].lower()), top[0]["name"])
+    body = {"prompt": PROMPT, "params": {"width": 576, "height": 1024, "steps": 8 if "flux" in pick.lower() else 25, "n": 1, "sampler_name": "k_euler", "cfg_scale": 1 if "flux" in pick.lower() else 7}, "models": [pick], "nsfw": False, "r2": True, "slow_workers": True}
+    r = call("https://aihorde.net/api/v2/generate/async", body); rid = r["id"]; say("submitted", pick, rid)
+    t0 = time.time()
+    while time.time() - t0 < 420:
+        s = call(f"https://aihorde.net/api/v2/generate/check/{rid}")
+        if s.get("done"): break
+        say("wait", int(time.time() - t0), "s queue", s.get("queue_position"), "eta", s.get("wait_time")); time.sleep(20)
+    st = call(f"https://aihorde.net/api/v2/generate/status/{rid}")
+    gens = st.get("generations", [])
+    if gens:
+        data = urllib.request.urlopen(urllib.request.Request(gens[0]["img"], headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
+        open("probe/horde.webp", "wb").write(data); say("OK horde", len(data), "bytes in", int(time.time() - t0), "s")
+    else:
+        say("NO result", json.dumps(st)[:200]); call(f"https://aihorde.net/api/v2/generate/status/{rid}") if False else None
 except Exception as e:
-    say("gemini list failed", str(e)[:120])
-
-for name, url in [("pollinations_flux", "https://image.pollinations.ai/prompt/" + urllib.parse.quote(PROMPT) + "?width=768&height=1344&model=flux&nologo=true&seed=7"),
-                  ("pollinations_default", "https://image.pollinations.ai/prompt/" + urllib.parse.quote(PROMPT) + "?width=768&height=1344&nologo=true&seed=3")]:
-    try:
-        t = time.time()
-        data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=150).read()
-        open(f"probe/{name}.jpg", "wb").write(data); say("OK", name, len(data), "bytes", round(time.time() - t), "s")
-    except Exception as e:
-        say("FAIL", name, str(e)[:120])
+    say("horde FAIL", str(e)[:200], getattr(e, "read", lambda: b"")()[:200])
 open("probe/log.txt", "w").write("\n".join(log))
