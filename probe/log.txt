@@ -1,1 +1,24 @@
-horde FAIL HTTP Error 403: Forbidden b'error code: 1010\n'
+HORDE top models: [('WAI-NSFW-illustrious-SDXL', 6, 2621300736.0), ('Z-Image-Turbo', 4, 2174484480.0), ('Flux.1-Schnell fp8 (Compact)', 3, 1202438144.0), ('Juggernaut XL', 3, 3682279424.0), ('stable_diffusion', 3, 728227840.0), ('AlbedoBase XL (SDXL)', 2, 4786462720.0), ('Anima-Turbo-v1.1', 2, 369696768.0), ('AbsoluteReality', 1, 179552256.0), ('AIO Pixel Art', 1, 14155776.0), ('AlbedoBase XL 3.1', 1, 1955176448.0)]
+submitted Flux.1-Schnell fp8 (Compact) 64c18e91-504a-49bf-b948-d5242abd00c5
+wait 0 s queue 0 eta 0
+wait 20 s queue 1542 eta 2613
+wait 40 s queue 1524 eta 2553
+wait 60 s queue 1499 eta 2524
+wait 81 s queue 1446 eta 2393
+wait 101 s queue 1428 eta 2376
+wait 121 s queue 1419 eta 2368
+wait 141 s queue 1362 eta 2268
+wait 162 s queue 1341 eta 2241
+wait 182 s queue 1328 eta 2225
+wait 202 s queue 1287 eta 2082
+wait 222 s queue 1275 eta 2065
+wait 243 s queue 1267 eta 1906
+wait 263 s queue 1229 eta 1857
+wait 283 s queue 1229 eta 1847
+wait 303 s queue 1225 eta 1833
+wait 324 s queue 1160 eta 1680
+wait 344 s queue 1148 eta 1660
+wait 364 s queue 1142 eta 1635
+wait 384 s queue 1114 eta 1521
+wait 405 s queue 1106 eta 1506
+NO result {"generations": [], "shared": false, "finished": 0, "processing": 0, "restarted": 0, "waiting": 1, "done": false, "faulted": false, "wait_time": 1487, "queue_position": 1099, "kudos": 1.0, "is_possibl
