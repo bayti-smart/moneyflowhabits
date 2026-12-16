@@ -1,0 +1,37 @@
+{
+  "key": "20261216T223439_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "BuKGHhEwdl0",
+  "title": "The Salary Myth That Keeps High Earners Broke",
+  "primary_keyword": "financial myths",
+  "tags": [
+    "financial myths",
+    "money myths",
+    "wealth habits",
+    "personal finance",
+    "money psychology",
+    "lifestyle creep",
+    "building wealth",
+    "saving money",
+    "investing for beginners"
+  ],
+  "publish_at": "2026-12-17T23:00:00Z",
+  "created_at": "2026-12-16T22:35:36.847083+00:00",
+  "words": 125,
+  "duration_s": 45.5,
+  "attrs": {
+    "hook_style": "bold_claim",
+    "category": "wealth_myths",
+    "voice": "en-US-GuyNeural",
+    "voice_rate": "+15%",
+    "visual_style": "mixed",
+    "caption_words": 4,
+    "music": "off",
+    "data_scenes": "few",
+    "publish_hour_b": 18
+  },
+  "metrics": null,
+  "score": null,
+  "final": false
+}
