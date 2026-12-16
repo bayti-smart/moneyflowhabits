@@ -1,0 +1,8 @@
+verify: active
+T2I models: ['@cf/black-forest-labs/flux-2-klein-9b', '@cf/black-forest-labs/flux-1-schnell', '@cf/leonardo/phoenix-1.0', '@cf/black-forest-labs/flux-2-klein-4b', '@cf/black-forest-labs/flux-2-dev', '@cf/leonardo/lucid-origin']
+OK flux-1-schnell_driveway 826747 bytes 2.7 s
+OK flux-1-schnell_wall 482908 bytes 2.6 s
+FAIL stable-diffusion-xl-lightning_driveway HTTP Error 410: Gone b'{"errors":[{"message":"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudfla'
+FAIL stable-diffusion-xl-lightning_wall HTTP Error 410: Gone b'{"errors":[{"message":"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudfla'
+FAIL dreamshaper-8-lcm_driveway HTTP Error 410: Gone b'{"errors":[{"message":"AiError: Model has been deprecated: @cf/lykon/dreamshaper-8-lcm was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-a'
+FAIL dreamshaper-8-lcm_wall HTTP Error 410: Gone b'{"errors":[{"message":"AiError: Model has been deprecated: @cf/lykon/dreamshaper-8-lcm was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-a'
