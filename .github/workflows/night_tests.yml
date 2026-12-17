@@ -1,0 +1,58 @@
+name: Night tests (runs once after the daily allowance resets)
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: night_tests
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if already done
+        id: gate
+        run: |
+          if [ -f previews/night_done.txt ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "skip=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != '1'
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          pip install -r requirements.txt
+      - name: Brand art
+        if: steps.gate.outputs.skip != '1'
+        run: mkdir -p brand && python scripts/brand_art.py 2>&1 | tee brand/run.log
+      - name: Test Short
+        if: steps.gate.outputs.skip != '1'
+        run: python -m src.pipeline --kind short --slot a --no-upload 2>&1 | tee short.log
+      - name: Test long video
+        if: steps.gate.outputs.skip != '1'
+        run: python -m src.pipeline --kind long --no-upload 2>&1 | tee long.log
+      - name: Commit results
+        if: always() && steps.gate.outputs.skip != '1'
+        run: |
+          mkdir -p previews/night
+          cp out/preview_short.mp4 out/preview_long.mp4 out/preview_*_sheet.png out/preview_*_script.txt out/preview_thumbnail.jpg previews/night/ 2>/dev/null || true
+          tail -n 40 short.log > previews/night/short_tail.log 2>/dev/null || true
+          tail -n 40 long.log > previews/night/long_tail.log 2>/dev/null || true
+          date -u > previews/night_done.txt
+          git config user.name night-bot; git config user.email night@users.noreply.github.com
+          git add -f previews brand data/neurons.json 2>/dev/null || true
+          git commit -qm "night test results" || exit 0
+          git pull -q --rebase origin main; git push origin HEAD:main

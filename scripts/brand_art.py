@@ -3,6 +3,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src import art
 Path("brand").mkdir(exist_ok=True)
+if Path("brand/logo0.jpg").exists():
+    print("brand art already generated"); sys.exit(0)
 logos = [
  "premium app-icon style illustration: a glowing two-storey house shown as an isometric cutaway cross-section, warm lit rooms inside, visible copper pipes and electrical wires in the walls, layered foundation and soil below, centered, dark navy background with soft amber glow, polished 3D render, symmetrical, high detail",
  "isometric 3D cutaway cube of a modern house, roof lifted slightly to reveal rooms, wooden framing, blue water pipes and yellow wires, concrete foundation layers underneath, centered on deep teal gradient background, glossy game-asset style, bold clean outlines",
