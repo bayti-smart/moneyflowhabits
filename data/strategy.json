@@ -44,10 +44,6 @@
         "vector_infographic",
         "diorama_3d"
       ],
-      "art_model": [
-        "flux-2-dev",
-        "flux-2-klein-9b"
-      ],
       "caption_words": [
         2,
         3,
@@ -105,10 +101,6 @@
         "isometric_cutaway",
         "vector_infographic",
         "diorama_3d"
-      ],
-      "art_model": [
-        "flux-2-dev",
-        "flux-2-klein-9b"
       ],
       "title_style": [
         "how_it_works",

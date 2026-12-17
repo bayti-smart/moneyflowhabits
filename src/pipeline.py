@@ -54,6 +54,10 @@ def main():
     log.info("title: %s | beats: %d | new pictures: %d", script["title"], len(script["beats"]),
              sum(not b["art"]["reuse"] for b in script["beats"]))
 
+    room = art.remaining_images() - (1 if kind == "long" else 0)  # keep one image for the thumbnail
+    if room < 4:
+        raise RuntimeError(f"Cloudflare free allowance nearly used up today (only {room} images left); try again after 00:00 UTC")
+    script_writer.limit_images(script["beats"], room)
     W, H = c[kind]["width"], c[kind]["height"]
     aw, ah = (768, 1344) if kind == "short" else (1344, 768)
     stamp = now_utc().strftime("%Y%m%dT%H%M%S")
@@ -70,7 +74,7 @@ def main():
         if not b["art"]["reuse"] or cur is None:
             path = wd / f"art{len(unique):02d}.jpg"
             prompt = f"{script['subject']}. {b['art']['prompt']}"
-            p, model = art.generate(prompt, aw, ah, attrs["art_model"], path, attrs["art_style"])
+            p, model = art.generate(prompt, aw, ah, "flux-2-klein-4b", path, attrs["art_style"])
             ok = bool(p)
             if not ok:
                 failed += 1
@@ -107,7 +111,7 @@ def main():
     if kind == "long":
         bgp = None
         if script["thumb_art_prompt"]:
-            bgp, _ = art.generate(f"{script['subject']}. {script['thumb_art_prompt']}", 1344, 768, attrs["art_model"],
+            bgp, _ = art.generate(f"{script['subject']}. {script['thumb_art_prompt']}", 1344, 768, "flux-2-klein-4b",
                                   wd / "thumb_art.jpg", attrs["art_style"])
         thumb = thumbnail.make(script["thumb_text"], script["primary_keyword"], attrs["thumb_style"], wd,
                                bg=bgp or next((u["path"] for u in unique if u["ok"]), None))

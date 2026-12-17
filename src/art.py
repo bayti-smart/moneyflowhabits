@@ -3,10 +3,12 @@ import os, json, base64, uuid, time, urllib.request, urllib.error
 from pathlib import Path
 from .common import log, redact
 
-MODELS = {"flux-2-dev": ("@cf/black-forest-labs/flux-2-dev", 20),
-          "flux-2-klein-9b": ("@cf/black-forest-labs/flux-2-klein-9b", 4),
-          "flux-2-klein-4b": ("@cf/black-forest-labs/flux-2-klein-4b", 4)}
-ORDER = ["flux-2-dev", "flux-2-klein-9b", "flux-2-klein-4b"]
+# Free plan = 10,000 neurons/day. Measured from Cloudflare pricing: flux-2-dev ~3000/img and klein-9b ~1370/img are far too
+# expensive; klein-4b (~105-160/img) is the only model that lets us make 2 Shorts + 1 long video every day.
+MODELS = {"flux-2-klein-4b": ("@cf/black-forest-labs/flux-2-klein-4b", 4)}
+ORDER = ["flux-2-klein-4b"]
+COST = {"flux-2-klein-4b": 160, "flux-1-schnell": 80}
+DAILY_BUDGET = 9000  # keep a safety margin under 10,000
 NO_TEXT = "absolutely no text, no letters, no numbers, no words, no labels, no logos, no watermark"
 STYLES = {
     "isometric_cutaway": "isometric cutaway illustration, vibrant colors, clean bold outlines, soft shadows, polished 3D game-asset render, cartoon style, bright sky and green grass background",
@@ -23,6 +25,35 @@ def _multipart(fields):
     for k, v in fields.items():
         body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
     return body + f"--{b}--\r\n".encode(), f"multipart/form-data; boundary={b}"
+
+
+def used_today():
+    from .common import load_json
+    d = load_json("neurons.json", {})
+    return d.get("used", 0) if d.get("date") == time.strftime("%Y-%m-%d", time.gmtime()) else 0
+
+
+def add_usage(n):
+    from .common import load_json, save_json
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    d = load_json("neurons.json", {})
+    save_json("neurons.json", {"date": today, "used": (d.get("used", 0) if d.get("date") == today else 0) + n})
+
+
+def remaining_images():
+    return max(0, int((DAILY_BUDGET - used_today()) / COST["flux-2-klein-4b"]))
+
+
+def _schnell(prompt, path):
+    """Cheap square fallback (cropped to the video frame later)."""
+    acct, tok = os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"]
+    req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+                                 data=json.dumps({"prompt": prompt, "steps": 6}).encode(),
+                                 headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (compatible; CutawayBot/1.0)"})
+    raw = urllib.request.urlopen(req, timeout=120).read()
+    img = base64.b64decode(json.loads(raw)["result"]["image"])
+    Path(path).write_bytes(img)
+    return str(path)
 
 
 def generate(prompt, W, H, model_pref, path, style="isometric_cutaway"):
@@ -50,6 +81,7 @@ def generate(prompt, W, H, model_pref, path, style="isometric_cutaway"):
                     raise ValueError("tiny image")
                 Path(path).write_bytes(img)
                 STATS["ok"] += 1
+                add_usage(COST[m])
                 STATS["by_model"][m] = STATS["by_model"].get(m, 0) + 1
                 _state["strikes"] = 0
                 return str(path), m
@@ -62,6 +94,14 @@ def generate(prompt, W, H, model_pref, path, style="isometric_cutaway"):
             except Exception as e:  # noqa
                 log.warning("art %s error: %s", m, redact(str(e))[:120])
                 time.sleep(3)
+    try:  # last resort: cheap square model
+        p = _schnell(full, path)
+        STATS["ok"] += 1
+        add_usage(COST["flux-1-schnell"])
+        STATS["by_model"]["flux-1-schnell"] = STATS["by_model"].get("flux-1-schnell", 0) + 1
+        return p, "flux-1-schnell"
+    except Exception as e:  # noqa
+        log.warning("schnell fallback failed: %s", redact(str(e))[:100])
     _state["strikes"] += 1
     STATS["fail"] += 1
     return None, None
