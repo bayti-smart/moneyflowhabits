@@ -1,0 +1,13 @@
+How Your Dishwasher Actually Cleans Dishes
+
+[NEW] You probably think your dishwasher fills up with water like a giant bathtub.  | ['DISH RACKS', 'WASH TUB']
+[   ] In reality, it only uses about three to four gallons per cycle.  | ['WATER BASIN', 'FLOAT SWITCH']
+[NEW] An electric heating element at the bottom heats that small pool of water.  | ['HEATING ELEMENT', 'SUMP BASIN']
+[NEW] A quiet circulation pump pulls the hot water down into a central sump.  | ['CIRCULATION PUMP', 'FILTER SCREEN']
+[NEW] The pump forces that water up into hollow plastic spray arms under high pressure.  | ['LOWER SPRAY ARM', 'WATER JETS']
+[   ] The angled nozzles shoot water jets that make the arms spin on their own.  | ['ANGLED NOZZLES']
+[NEW] A vertical conduit pipe carries more pressurized water to a second upper spray arm.  | ['SUPPLY PIPE', 'UPPER SPRAY ARM']
+[   ] Detergent falls in, breaking down food particles as water showers repeatedly across every plate.  | ['DETERGENT CUP', 'WATER SPRAY']
+[NEW] The dirty water filters through the bottom screen and gets pumped out completely.  | ['DRAIN PUMP', 'DRAIN HOSE']
+[NEW] Fresh water rinses everything before the heating element bakes the clean dishes dry.  | ['CLEAN DISHES', 'RISING STEAM']
+[NEW] So your dishes are cleaned by high-pressure spinning jets, not a deep bath.  | ['DISHWASHER']
