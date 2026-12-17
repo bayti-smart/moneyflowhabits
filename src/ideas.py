@@ -3,14 +3,14 @@ import random, string, requests
 from .common import log
 
 SEEDS = {
-    "rich_habits": ["habits of rich people", "wealthy mindset", "millionaire habits"],
-    "money_mistakes": ["money mistakes", "financial mistakes in your 20s", "stop doing this with money"],
-    "saving_budgeting": ["how to save money", "budgeting for beginners", "50 30 20 rule"],
-    "investing_basics": ["investing for beginners", "index funds explained", "compound interest"],
-    "money_psychology": ["money psychology", "why you stay broke", "scarcity mindset"],
-    "book_lessons": ["psychology of money lessons", "rich dad poor dad lessons", "money book summary"],
-    "side_income": ["side hustle ideas", "passive income truth", "how to make extra money"],
-    "wealth_myths": ["money myths", "financial myths", "debt myths"],
+    "structure": ["how is a house built", "what is inside a wall", "house framing explained"],
+    "exterior": ["how a driveway is built", "how a deck is built", "how roof shingles work"],
+    "plumbing": ["how a toilet works", "how a water heater works", "how plumbing works in a house"],
+    "electrical": ["how a breaker panel works", "how electrical outlets work", "how house wiring works"],
+    "hvac": ["how a furnace works", "how central air conditioning works", "how home insulation works"],
+    "windows_doors": ["how double pane windows work", "how a garage door works", "how a door is built"],
+    "hidden_safety": ["hidden safety features in your house", "how GFCI works", "how smoke detectors work"],
+    "appliances": ["how a dishwasher works", "how a washing machine works", "how a garbage disposal works"],
 }
 
 

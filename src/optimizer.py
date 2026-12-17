@@ -5,7 +5,7 @@ from .llm import ask_json
 from .bandit import arm_stats, shrunk
 from .common import log
 
-SYSTEM = ("You are a YouTube growth analyst for an automated, faceless personal-finance channel (US audience, English). "
+SYSTEM = ("You are a YouTube growth analyst for an automated, faceless home-construction explainer channel using cutaway illustrations (US audience, English). "
           "You analyse experiment data and decide what to change. Be concrete and honest about small sample sizes. Output valid JSON only.")
 TEXT_DIMS = {"hook_style", "category", "title_style"}
 KNOWN_FIXED = {"thumb_style": ["yellow_black", "white_red", "cyan_dark"],

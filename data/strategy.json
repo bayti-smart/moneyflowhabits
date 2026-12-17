@@ -1,30 +1,30 @@
 {
   "epsilon": 0.45,
   "guidelines": [
-    "The very first sentence is the hook. No greetings, no channel intro, no 'in this video'.",
-    "Use concrete, relatable hypothetical numbers (e.g. 'imagine you earn $4,000 a month').",
-    "One idea per beat. Sentences under 16 words. Conversational, second person.",
-    "Create curiosity gaps: tease what's coming, then pay it off."
+    "The first sentence is the hook: a curious question or a surprising reveal about something the viewer sees every day. No greetings, no channel intro.",
+    "Explain layer by layer or part by part, one idea per beat, sentences under 16 words, plain spoken English.",
+    "Every beat should have something to look at: name the visible parts with short callout labels (1-3 words).",
+    "End with a payoff that ties back to the hook so the Short loops naturally."
   ],
   "banned_topics": [],
   "arms": {
     "short": {
       "hook_style": [
-        "question",
-        "bold_claim",
-        "mistake_callout",
-        "story_open",
-        "contrarian"
+        "mystery_reveal",
+        "misconception",
+        "costly_mistake",
+        "everyday_object",
+        "pov_inside"
       ],
       "category": [
-        "rich_habits",
-        "money_mistakes",
-        "saving_budgeting",
-        "investing_basics",
-        "money_psychology",
-        "book_lessons",
-        "side_income",
-        "wealth_myths"
+        "structure",
+        "exterior",
+        "plumbing",
+        "electrical",
+        "hvac",
+        "windows_doors",
+        "hidden_safety",
+        "appliances"
       ],
       "voice": [
         "en-US-AndrewNeural",
@@ -36,14 +36,17 @@
       ],
       "voice_rate": [
         "+0%",
-        "+8%",
-        "+15%"
+        "+6%",
+        "+12%"
       ],
-      "visual_style": [
-        "stock_footage",
-        "photo_pan",
-        "kinetic_gradient",
-        "mixed"
+      "art_style": [
+        "isometric_cutaway",
+        "vector_infographic",
+        "diorama_3d"
+      ],
+      "art_model": [
+        "flux-2-dev",
+        "flux-2-klein-9b"
       ],
       "caption_words": [
         2,
@@ -53,10 +56,6 @@
       "music": [
         "on",
         "off"
-      ],
-      "data_scenes": [
-        "many",
-        "few"
       ],
       "publish_hour_a": [
         11,
@@ -73,21 +72,21 @@
     },
     "long": {
       "hook_style": [
-        "question",
-        "bold_claim",
-        "mistake_callout",
-        "story_open",
-        "contrarian"
+        "mystery_reveal",
+        "misconception",
+        "costly_mistake",
+        "everyday_object",
+        "pov_inside"
       ],
       "category": [
-        "rich_habits",
-        "money_mistakes",
-        "saving_budgeting",
-        "investing_basics",
-        "money_psychology",
-        "book_lessons",
-        "side_income",
-        "wealth_myths"
+        "structure",
+        "exterior",
+        "plumbing",
+        "electrical",
+        "hvac",
+        "windows_doors",
+        "hidden_safety",
+        "appliances"
       ],
       "voice": [
         "en-US-AndrewNeural",
@@ -102,21 +101,30 @@
         "+0%",
         "+6%"
       ],
-      "visual_style": [
-        "stock_footage",
-        "photo_pan",
-        "mixed"
+      "art_style": [
+        "isometric_cutaway",
+        "vector_infographic",
+        "diorama_3d"
+      ],
+      "art_model": [
+        "flux-2-dev",
+        "flux-2-klein-9b"
       ],
       "title_style": [
-        "number_list",
-        "curiosity_gap",
-        "warning",
-        "how_to"
+        "how_it_works",
+        "hidden_truth",
+        "mistake_warning",
+        "number_list"
       ],
       "thumb_style": [
         "yellow_black",
         "white_red",
         "cyan_dark"
+      ],
+      "caption_words": [
+        4,
+        5,
+        6
       ],
       "music": [
         "on",
@@ -129,35 +137,29 @@
         18,
         19,
         20
-      ],
-      "data_scenes": [
-        "many",
-        "few"
-      ],
-      "caption_words": [
-        4,
-        5,
-        6
       ]
     }
   },
   "arm_notes": {
-    "hook_style:question": "Open with a sharp question the viewer instantly answers in their head.",
-    "hook_style:bold_claim": "Open with a bold, specific, defensible claim that challenges common belief.",
-    "hook_style:mistake_callout": "Open by calling out a common money mistake the viewer is probably making right now.",
-    "hook_style:story_open": "Open mid-scene with a tiny hypothetical story about one person and their money.",
-    "hook_style:contrarian": "Open by attacking a popular piece of money advice and promising the real reason.",
-    "title_style:number_list": "Title with a number: '7 Money Habits That ...'",
-    "title_style:curiosity_gap": "Title that teases an outcome without giving it away.",
-    "title_style:warning": "Title as a warning: 'Stop Doing This With Your Money'.",
-    "title_style:how_to": "Title as a practical how-to promise.",
-    "category:rich_habits": "Daily habits and thinking patterns of financially successful people.",
-    "category:money_mistakes": "Common financial mistakes and how to avoid them.",
-    "category:saving_budgeting": "Saving, budgeting and spending systems for beginners.",
-    "category:investing_basics": "Investing fundamentals for beginners (no specific picks, no return promises).",
-    "category:money_psychology": "Behavioral psychology of money: biases, scarcity, lifestyle creep.",
-    "category:book_lessons": "Lessons from famous personal finance books (only well-known, accurate points).",
-    "category:side_income": "Realistic income-building ideas, honest about effort and risk.",
-    "category:wealth_myths": "Debunking widespread money and wealth myths."
+    "hook_style:mystery_reveal": "Open with something the viewer walks on, touches or sees daily and promise to reveal what is hidden inside or under it.",
+    "hook_style:misconception": "Open by challenging a common belief about how a part of the home works.",
+    "hook_style:costly_mistake": "Open with a hidden problem that quietly damages homes and what causes it (no invented prices).",
+    "hook_style:everyday_object": "Open on one ordinary object (a toilet, an outlet, a window) and ask if the viewer really knows how it works.",
+    "hook_style:pov_inside": "Open by inviting the viewer to imagine shrinking and looking inside the wall, floor or pipe.",
+    "title_style:how_it_works": "Title: How X Really Works (Cutaway)",
+    "title_style:hidden_truth": "Title: What Is Hidden Inside Your X",
+    "title_style:mistake_warning": "Title: warning about a common mistake or hidden problem with X",
+    "title_style:number_list": "Title with a number: 7 Hidden Things Inside Your X",
+    "category:structure": "Walls, roofs, floors, foundations and framing: what holds a house up.",
+    "category:exterior": "Driveways, decks, fences, gutters, siding, paths and roofing layers.",
+    "category:plumbing": "Toilets, water heaters, pipes, drains, traps and shutoff valves.",
+    "category:electrical": "Breaker panels, outlets, switches, wiring paths and grounding (always advise a licensed electrician).",
+    "category:hvac": "Furnaces, AC, ducts, insulation, ventilation and moisture.",
+    "category:windows_doors": "Window layers, door construction, garage doors, seals and flashing.",
+    "category:hidden_safety": "Hidden safety features: fire blocking, GFCI, smoke alarms, anchors, drainage.",
+    "category:appliances": "How common appliances work inside: washer, dishwasher, fridge, disposal.",
+    "art_style:isometric_cutaway": "3D isometric cutaway cartoon render.",
+    "art_style:vector_infographic": "Flat vector isometric infographic.",
+    "art_style:diorama_3d": "Soft 3D diorama slice."
   }
 }

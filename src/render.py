@@ -119,12 +119,89 @@ def beat_clip(i, beat, vis, audio, adur, gap, W, H, kind, cap_words, wd):
     return out
 
 
+def make_callout(text, pt, slot, W, H, kind, path, taken=None):
+    """Full-frame transparent PNG with one label (yellow box) + leader line to the part it names."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    size = int(H * 0.0255) if kind == "short" else int(H * 0.036)
+    f = font(size)
+    t = text.upper()
+    bw, bh = d.textlength(t, font=f) + size * 1.3, size * 1.9
+    y_lo, y_hi = (H * 0.09, H * 0.57 - bh) if kind == "short" else (H * 0.10, H * 0.80 - bh)
+    if pt:
+        tx, ty = pt[0] * W, pt[1] * H
+        right = pt[0] < 0.5
+        bx = tx + W * 0.10 if right else tx - W * 0.10 - bw
+        by = ty - H * 0.06
+    else:
+        tx = ty = None
+        bx, by = W * 0.05, y_hi - slot * bh * 1.5
+    bx = max(W * 0.03, min(W * 0.97 - bw, bx))
+    by = max(y_lo, min(y_hi, by))
+    taken = taken if taken is not None else []
+    for _ in range(5):  # nudge down (then up) so labels never overlap
+        if any(not (bx + bw < a or bx > a + aw or by + bh < b or by > b + bh2) for a, b, aw, bh2 in taken):
+            by = by + bh * 1.35 if by + bh * 1.35 <= y_hi else max(y_lo, by - bh * 2.7)
+        else:
+            break
+    taken.append((bx, by, bw, bh))
+    if pt:
+        ax = bx if tx > bx + bw / 2 and False else (bx if tx < bx else bx + bw)
+        d.line([(tx, ty), (ax, by + bh / 2)], fill=(20, 20, 20, 255), width=9)
+        d.line([(tx, ty), (ax, by + bh / 2)], fill=(255, 255, 255, 255), width=5)
+        r = size * 0.32
+        d.ellipse([tx - r - 3, ty - r - 3, tx + r + 3, ty + r + 3], fill=(20, 20, 20, 255))
+        d.ellipse([tx - r, ty - r, tx + r, ty + r], fill=(255, 212, 0, 255), outline=(255, 255, 255, 255), width=3)
+    d.rounded_rectangle([bx + 4, by + 5, bx + bw + 4, by + bh + 5], radius=12, fill=(0, 0, 0, 90))
+    d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=12, fill=(255, 212, 0, 255), outline=(40, 30, 10, 255), width=4)
+    d.text((bx + size * 0.65, by + (bh - size) / 2 - size * 0.08), t, font=f, fill=(30, 22, 8, 255))
+    img.save(path)
+
+
+def art_clip(i, beat, vis, audio, adur, gap, W, H, kind, cap_words, wd):
+    """Illustration beat: slow push-in/out on the art + callout labels that pop in one by one."""
+    T = adur + gap
+    frames = max(2, int(T * 30))
+    inp = ["-i", str(Path(vis["path"]).resolve()), "-i", str(Path(audio).resolve())]
+    callouts = vis.get("callouts", [])[:3]
+    taken = []
+    for k, c in enumerate(callouts):
+        make_callout(c["label"], c.get("pt"), k, W, H, kind, wd / f"co{i:03d}_{k}.png", taken)
+        inp += ["-loop", "1", "-framerate", "30", "-i", f"co{i:03d}_{k}.png"]
+    fx, fy = vis.get("focus", (0.5, 0.5))
+    Wz, Hz = int(W * 1.4) // 2 * 2, int(H * 1.4) // 2 * 2
+    zin = random.random() < 0.65
+    z = f"1+0.13*on/{frames}" if zin else f"1.13-0.13*on/{frames}"
+    fg = (f"[0:v]scale={Wz}:{Hz}:force_original_aspect_ratio=increase,crop={Wz}:{Hz},"
+          f"zoompan=z='{z}':x='max(0,min(iw-iw/zoom,{fx:.3f}*iw-iw/zoom/2))':y='max(0,min(ih-ih/zoom,{fy:.3f}*ih-ih/zoom/2))'"
+          f":d={frames}:s={W}x{H}:fps=30,setsar=1[bg]")
+    prev = "bg"
+    for k in range(len(callouts)):
+        t0 = min(0.5 + k * 0.8, max(0.3, T - 0.9))
+        fg += f";[{k + 2}:v]format=rgba,fade=t=in:st={t0:.2f}:d=0.3:alpha=1[c{k}];[{prev}][c{k}]overlay=0:0:format=auto[o{k}]"
+        prev = f"o{k}"
+    if cap_words:
+        write_ass(beat["narration"], adur, cap_words, W, H, wd / f"cap{i:03d}.ass", kind)
+        fg += f";[{prev}]subtitles=cap{i:03d}.ass[v]"
+    else:
+        fg += f";[{prev}]null[v]"
+    fg += f";[1:a]apad=whole_dur={T:.3f}[a]"
+    out = f"b{i:03d}.mp4"
+    run(["ffmpeg", "-y", *inp, "-filter_complex", fg, "-map", "[v]", "-map", "[a]", "-t", f"{T:.3f}",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", "30",
+         "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2", out], cwd=wd)
+    return out
+
+
 def render(kind, beats, visuals, audio, W, H, wd, cap_words=3, music=False, out_name="final.mp4"):
     wd = Path(wd).resolve()
     gap = 0.08 if kind == "short" else 0.18
     clips = []
     for i, (b, v, (ap, ad)) in enumerate(zip(beats, visuals, audio)):
-        clips.append(beat_clip(i, b, v, ap, ad, gap, W, H, kind, cap_words, wd))
+        if v.get("type") == "art":
+            clips.append(art_clip(i, b, v, ap, ad, gap, W, H, kind, cap_words, wd))
+        else:
+            clips.append(beat_clip(i, b, v, ap, ad, gap, W, H, kind, cap_words, wd))
         if i % 10 == 0:
             log.info("rendered beat %d/%d", i + 1, len(beats))
     (wd / "list.txt").write_text("".join(f"file '{c}'\n" for c in clips))

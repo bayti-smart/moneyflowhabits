@@ -62,6 +62,21 @@ def _gemini(prompt, system, temperature, json_mode):
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
 
+def ask_json_image(prompt, image_path, temperature=0.2):
+    """Gemini vision call returning parsed JSON (used for locating parts in illustrations)."""
+    import base64, mimetypes
+    global _MODEL
+    model = _MODEL or _pick_model()
+    mime = mimetypes.guess_type(str(image_path))[0] or "image/jpeg"
+    data = base64.b64encode(open(image_path, "rb").read()).decode()
+    body = {"contents": [{"role": "user", "parts": [{"inline_data": {"mime_type": mime, "data": data}}, {"text": prompt}]}],
+            "generationConfig": {"temperature": temperature, "maxOutputTokens": 2000, "responseMimeType": "application/json"}}
+    r = requests.post(f"{_GBASE}/models/{model}:generateContent", headers=_gheaders(), json=body, timeout=120)
+    r.raise_for_status()
+    parts = r.json()["candidates"][0]["content"]["parts"]
+    return parse_json("".join(p.get("text", "") for p in parts if not p.get("thought")))
+
+
 def _groq(prompt, system, temperature, json_mode):
     body = {"model": cfg()["llm"]["groq_model"], "temperature": temperature,
             "messages": ([{"role": "system", "content": system}] if system else []) +

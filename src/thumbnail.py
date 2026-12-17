@@ -11,17 +11,17 @@ STYLES = {
 }
 
 
-def make(text, keyword, style, outdir):
+def make(text, keyword, style, outdir, bg=None):
     W, H = 1280, 720
     outdir = Path(outdir)
-    p = visuals.find_photo(keyword, "landscape", set(), outdir, "thumb")
+    p = bg or visuals.find_photo(keyword, "landscape", set(), outdir, "thumb")
     if not p:
         p = visuals.gradient(W, H, outdir / "thumb_bg.jpg", seed=random.random())
     img = Image.open(p).convert("RGB")
     r = max(W / img.width, H / img.height)
     img = img.resize((int(img.width * r) + 1, int(img.height * r) + 1))
     img = img.crop(((img.width - W) // 2, (img.height - H) // 2, (img.width - W) // 2 + W, (img.height - H) // 2 + H))
-    img = ImageEnhance.Brightness(img).enhance(0.55)
+    img = ImageEnhance.Brightness(img).enhance(0.62 if bg else 0.55)
     img = ImageEnhance.Contrast(img).enhance(1.2)
     d = ImageDraw.Draw(img, "RGBA")
     st = STYLES.get(style, STYLES["yellow_black"])
