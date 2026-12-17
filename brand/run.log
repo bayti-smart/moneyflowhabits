@@ -1,14 +1,13 @@
-2026-12-17 01:52:36,948 art flux-2-dev HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-2026-12-17 01:52:37,121 art flux-2-klein-9b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-2026-12-17 01:52:37,339 art flux-2-klein-4b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-2026-12-17 01:52:37,464 art flux-2-dev HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-2026-12-17 01:52:37,680 art flux-2-klein-9b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-2026-12-17 01:52:37,811 art flux-2-klein-4b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-2026-12-17 01:52:37,933 art flux-2-dev HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-2026-12-17 01:52:38,185 art flux-2-klein-9b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
-2026-12-17 01:52:38,366 art flux-2-klein-4b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
+2026-12-17 11:07:33,884 art flux-2-klein-4b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
+2026-12-17 11:07:33,971 schnell fallback failed: HTTP Error 429: Too Many Requests
 logo 0 (None, None)
+2026-12-17 11:07:34,113 art flux-2-klein-4b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
+2026-12-17 11:07:34,316 schnell fallback failed: HTTP Error 429: Too Many Requests
 logo 1 (None, None)
+2026-12-17 11:07:34,395 art flux-2-klein-4b HTTP 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you 
+2026-12-17 11:07:34,476 schnell fallback failed: HTTP Error 429: Too Many Requests
 logo 2 (None, None)
+logo 3 (None, None)
 banner 0 (None, None)
 banner 1 (None, None)
+banner 2 (None, None)
