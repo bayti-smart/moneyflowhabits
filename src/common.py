@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 VIDEOS = DATA / "videos"
 SECRET_ENV = ("GEMINI_API_KEY", "GROQ_API_KEY", "PEXELS_API_KEY", "PIXABAY_API_KEY",
-              "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
+              "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "CF_API_TOKEN", "CF_ACCOUNT_ID", "GH_TOKEN", "GITHUB_TOKEN")
 
 
 def redact(text):
