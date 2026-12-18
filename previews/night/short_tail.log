@@ -1,0 +1,15 @@
+2026-12-18 05:33:44,333 experiment attrs: {'hook_style': 'mystery_reveal', 'category': 'appliances', 'voice': 'en-US-AriaNeural', 'voice_rate': '+6%', 'art_style': 'vector_infographic', 'caption_words': 4, 'music': 'on', 'publish_hour_a': 15}
+2026-12-18 05:33:45,152 Gemini models available: gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemma-4-26b-a4b-it, gemma-4-31b-it, gemini-flash-latest, gemini-flash-lite-latest, gemini-pro-latest, gemini-2.5-pro, gemini-2.5-flash, gemini-2.5-flash-lite, gemini-2.5-flash-image, gemini-3-flash-preview, gemini-3.1-pro-preview, gemini-3.1-pro-preview-customtools, gemini-3.1-flash-lite-preview, gemini-3.1-flash-lite, gemini-3-pro-image-preview, gemini-3-pro-image, nano-banana-pro-preview, gemini-3.1-flash-image-preview, gemini-3.1-flash-image, gemini-3.1-flash-lite-image, gemini-nano-banana-2.1, gemini-nano-banana-3, gemini-3.5-flash, gemini-3.5-flash-lite, gemini-omni-flash-preview, gemini-omni-1.1-flash, gemini-omni-1.2-flash, gemini-3.5-transcribe, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, gemini-4-argon, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, lyria-3-clip-preview, lyria-3-pro-preview, lyria-3.5, lyria-4, gemini-3.1-flash-tts-preview, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-robotics-er-2-preview, gemini-2.5-computer-use-preview-10-2025, gemini-transcribe-1, antigravity-preview-05-2026, antigravity-preview-09-2026, antigravity-preview-latest, deep-research-max-preview-04-2026, deep-research-preview-04-2026
+2026-12-18 05:33:45,153 Using Gemini model: gemini-3.8-flash
+2026-12-18 05:34:46,117 script attempt 1: 134 words, 10 beats
+2026-12-18 05:34:46,118 title: How a Dishwasher Actually Works Inside | beats: 10 | new pictures: 6
+2026-12-18 05:34:46,118 TTS: 10 beats, voice=en-US-AriaNeural rate=+6%
+2026-12-18 05:35:12,963 illustrations: 6 ok, 0 failed in 19s ({'flux-2-klein-4b': 6})
+2026-12-18 05:39:12,533 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:39:19,479 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:41:23,643 locate failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)
+2026-12-18 05:41:27,643 callouts located: 7 / 17
+2026-12-18 05:41:32,161 rendered beat 1/10
+2026-12-18 05:42:11,869 video ready: /home/runner/work/moneyflowhabits/moneyflowhabits/out/20261218T053446_short/final.mp4 (51s narration)
+2026-12-18 05:42:11,880 publish slot: 2026-12-18T20:00:00Z (2026-12-18T15:00:00-05:00)
+2026-12-18 05:42:13,533 no-upload mode: previews saved in out/

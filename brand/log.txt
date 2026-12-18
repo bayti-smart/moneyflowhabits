@@ -1,1 +1,1 @@
-{"ok": 0, "fail": 7, "by_model": {}}
+{"ok": 7, "fail": 0, "by_model": {"flux-2-klein-4b": 7}}

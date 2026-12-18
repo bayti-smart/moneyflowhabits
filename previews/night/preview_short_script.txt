@@ -1,0 +1,12 @@
+How a Dishwasher Actually Works Inside
+
+[NEW] You close this steel door every night, but inside is a hidden pressure storm.  | ['STEEL DOOR', 'WASH TUB']
+[NEW] First, an inlet valve opens, letting a shallow pool of water fill the bottom.  | ['INLET VALVE', 'WATER SUMP']
+[   ] A heating element at the base rapidly warms this water to dissolve stubborn grease.  | ['HEATING ELEMENT']
+[NEW] Then, the circulation pump forces that hot water up into hollow spray arms.  | ['CIRCULATION PUMP', 'SUPPLY TUBE']
+[   ] Water jets blast out through angled nozzles, spinning the arms purely by water pressure.  | ['SPRAY ARMS', 'WATER NOZZLES']
+[NEW] The detergent door pops open, releasing soap right into the powerful spray.  | ['DETERGENT DOOR']
+[NEW] Fine mesh filters catch falling food bits so dirty water is never resprayed.  | ['MESH FILTER', 'FILTER BASKET']
+[NEW] When washing finishes, a drain pump pushes the dirty water to your sink drain.  | ['DRAIN PUMP', 'DRAIN HOSE']
+[   ] Fresh water gives one final hot rinse before steam vents dry every dish.  | ['UPPER RACK', 'STEAM VENT']
+[   ] That is what really happens every time you shut that quiet steel door.  | ['FINISHED CYCLE']

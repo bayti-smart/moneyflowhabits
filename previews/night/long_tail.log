@@ -1,0 +1,40 @@
+  }
+}
+
+2026-12-18 05:46:09,386 LLM _gemini failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:47:59,924 title: How Smoke Detectors Work: What Is Hidden Inside Them | beats: 41 | new pictures: 28
+2026-12-18 05:47:59,924 TTS: 41 beats, voice=en-US-GuyNeural rate=+0%
+2026-12-18 05:50:35,467 illustrations: 28 ok, 0 failed in 91s ({'flux-2-klein-4b': 28})
+2026-12-18 05:50:44,374 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:52:48,530 locate failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)
+2026-12-18 05:52:56,761 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:55:00,965 locate failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)
+2026-12-18 05:55:07,340 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:55:13,996 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:55:22,375 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:56:42,829 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:56:47,013 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:58:51,199 locate failed: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=120)
+2026-12-18 05:59:16,488 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 05:59:38,258 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:00:05,191 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:00:44,683 locate failed: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:00:48,863 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:00:53,030 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:00:57,198 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:01:01,411 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:01:05,583 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:01:09,770 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:01:13,956 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:01:18,138 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:01:22,350 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:01:26,564 locate failed: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent
+2026-12-18 06:01:30,566 callouts located: 9 / 123
+2026-12-18 06:01:45,946 rendered beat 1/41
+2026-12-18 06:04:11,641 rendered beat 11/41
+2026-12-18 06:06:26,160 rendered beat 21/41
+2026-12-18 06:08:34,930 rendered beat 31/41
+2026-12-18 06:10:45,917 rendered beat 41/41
+2026-12-18 06:11:06,659 video ready: /home/runner/work/moneyflowhabits/moneyflowhabits/out/20261218T054759_long/final.mp4 (479s narration)
+2026-12-18 06:11:10,009 publish slot: 2026-12-18T22:00:00Z (2026-12-18T17:00:00-05:00)
+2026-12-18 06:11:11,869 no-upload mode: previews saved in out/
