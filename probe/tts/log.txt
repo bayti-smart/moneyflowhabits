@@ -1,0 +1,6 @@
+kokoro unavailable: module 'torch.jit' has no attribute 'script'
+edge en-US-AvaMultilingualNeural {'WordBoundary': 37, 'audio': 113}
+edge en-US-AndrewMultilingualNeural {'WordBoundary': 37, 'audio': 113}
+edge en-US-BrianMultilingualNeural {'WordBoundary': 37, 'audio': 109}
+edge en-US-EmmaMultilingualNeural {'WordBoundary': 37, 'audio': 103}
+edge en-US-AndrewNeural {'WordBoundary': 37, 'audio': 95}
