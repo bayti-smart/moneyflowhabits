@@ -1,0 +1,13 @@
+How a Dishwasher Actually Works Inside
+
+[NEW] You run your dishwasher every day, but do you know what actually happens inside?  | ['UPPER RACK', 'LOWER RACK']
+[   ] Most people think it fills completely with water like a giant glass aquarium.  | ['STAINLESS TUB']
+[NEW] In reality, an inlet valve fills only the shallow basin at the very bottom.  | ['WATER INLET', 'BOTTOM BASIN']
+[   ] A floating safety switch rises with the water level to prevent accidental flooding.  | ['FLOAT SWITCH']
+[   ] An electric heating element warms that shallow pool to over one hundred twenty degrees.  | ['HEATING ELEMENT', 'WATER POOL']
+[NEW] Beneath the basin, a circulation pump pressurizes the hot water and shoots it upward.  | ['MOTOR', 'CIRCULATION PUMP']
+[NEW] Angled nozzles blast the water out, spinning the spray arms like high-pressure lawn sprinklers.  | ['SUPPLY TUBE', 'SPRAY ARM', 'NOZZLE JETS']
+[NEW] The cascading water drains through a mesh filter that catches trapped food crumbs.  | ['MESH FILTER', 'SUMP BASIN']
+[NEW] When cleaning finishes, a dedicated drain pump diverts the dirty water away.  | ['DRAIN PUMP']
+[   ] It pushes wastewater through a raised loop directly into your sink drain line.  | ['DRAIN HOSE', 'SINK DRAIN']
+[   ] A full wash uses only three gallons, quietly cleaning dishes right inside your kitchen.  | ['UPPER RACK', 'LOWER RACK']
