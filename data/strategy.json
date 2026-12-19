@@ -27,12 +27,10 @@
         "appliances"
       ],
       "voice": [
-        "en-US-AndrewNeural",
-        "en-US-BrianNeural",
-        "en-US-GuyNeural",
-        "en-US-ChristopherNeural",
-        "en-US-AriaNeural",
-        "en-US-JennyNeural"
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural",
+        "en-US-AvaMultilingualNeural",
+        "en-US-EmmaMultilingualNeural"
       ],
       "voice_rate": [
         "+0%",
@@ -43,11 +41,6 @@
         "isometric_cutaway",
         "vector_infographic",
         "diorama_3d"
-      ],
-      "caption_words": [
-        2,
-        3,
-        4
       ],
       "music": [
         "on",
@@ -85,12 +78,10 @@
         "appliances"
       ],
       "voice": [
-        "en-US-AndrewNeural",
-        "en-US-BrianNeural",
-        "en-US-GuyNeural",
-        "en-US-ChristopherNeural",
-        "en-US-AriaNeural",
-        "en-US-JennyNeural"
+        "en-US-AndrewMultilingualNeural",
+        "en-US-BrianMultilingualNeural",
+        "en-US-AvaMultilingualNeural",
+        "en-US-EmmaMultilingualNeural"
       ],
       "voice_rate": [
         "-3%",
@@ -112,11 +103,6 @@
         "yellow_black",
         "white_red",
         "cyan_dark"
-      ],
-      "caption_words": [
-        4,
-        5,
-        6
       ],
       "music": [
         "on",

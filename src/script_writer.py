@@ -13,7 +13,8 @@ RULES = """HARD RULES
 - Narration is plain text for a TTS engine: no emojis, no markdown, no stage directions, no hashtags, no parentheses.
 - VISUALS: every beat is shown over a cutaway illustration. "art.prompt" describes the picture to draw: one specific cutaway / cross-section / see-through view of the exact thing being explained, naming its materials and layers (max 40 words). Never ask for text, letters, labels, people close-ups or logos in the picture. No religious symbols.
 - "art.reuse": false = draw a NEW picture for this beat. true = keep the previous picture (the camera moves and different parts get highlighted). The first beat must be false. Use reuse=true often so pictures are not wasted.
-- "callouts": 0 to 3 labels per beat, each 1-3 words naming a part that is clearly visible in that beat's picture (e.g. "REBAR MESH", "GRAVEL BASE", "P-TRAP"). Labels are drawn by software and pointed at the part automatically."""
+- "callouts": 0 to 3 labels per beat, each 1-3 words naming a part that is clearly visible in that beat's picture (e.g. "REBAR MESH", "GRAVEL BASE", "P-TRAP"). Labels are drawn by software and pointed at the part automatically.
+- "flow": optional animated path showing something MOVING through the picture, used on about 1 in 3 beats whenever the narration describes movement (water through pipes, electricity through wires, heat or air flowing, waste draining). Shape: {"type": "water" | "electric" | "heat" | "air" | "waste", "path": ["PART A", "PART B", "PART C"]} where path lists 2-4 parts that are clearly visible in that beat's picture, in the order the flow travels. Otherwise null."""
 
 SCHEMA = """{
  "title": "...",
@@ -23,7 +24,7 @@ SCHEMA = """{
  "thumb_text": "2-4 WORDS",
  "thumb_art_prompt": "an eye-catching cutaway picture of the main subject (max 40 words, no text)",
  "subject": "one sentence describing the recurring scene/setting used in every picture (e.g. a two-storey suburban house with grey roof and green lawn)",
- "beats": [ {"narration": "...", "art": {"prompt": "...", "reuse": false}, "callouts": ["PART NAME"]} ]
+ "beats": [ {"narration": "...", "art": {"prompt": "...", "reuse": false}, "callouts": ["PART NAME"], "flow": null} ]
 }"""
 
 
@@ -118,6 +119,12 @@ def write(kind, attrs, strat, ideas, recent):
         b["art"] = {"prompt": p[:400], "reuse": reuse}
         labs = [clean(x)[:24] for x in (b.get("callouts") or []) if clean(x)]
         b["callouts"] = labs[:3]
+        fl = b.get("flow")
+        if isinstance(fl, dict) and fl.get("type") in ("water", "electric", "heat", "air", "waste"):
+            path = [clean(x)[:24] for x in (fl.get("path") or []) if clean(x)][:4]
+            b["flow"] = {"type": fl["type"], "path": path} if len(path) >= 2 else None
+        else:
+            b["flow"] = None
     limit_images(script["beats"], 8 if kind == "short" else 28)
     script["title"] = clean(script["title"])[:100]
     script["thumb_text"] = clean(script.get("thumb_text", "")).upper()

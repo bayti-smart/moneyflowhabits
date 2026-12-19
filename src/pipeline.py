@@ -81,7 +81,7 @@ def main():
                 p = str(visuals.gradient(aw, ah, wd / f"art{len(unique):02d}_fb.jpg", seed=i))
             cur = {"path": p, "ok": ok, "labels": [], "points": {}}
             unique.append(cur)
-        cur["labels"] += b["callouts"]
+        cur["labels"] += b["callouts"] + ((b.get("flow") or {}).get("path") or [])
         beat_img[i] = cur
     log.info("illustrations: %d ok, %d failed in %.0fs (%s)", art.STATS["ok"], failed, time.time() - t0, art.STATS["by_model"])
     if failed > max(1, 0.25 * len(unique)):
@@ -91,13 +91,28 @@ def main():
         if u["ok"] and u["labels"]:
             u["points"] = locate.locate(u["path"], u["labels"])
             time.sleep(4)  # stay under the free vision rate limit
-    vis = []
+    vis, seen = [], set()
+    from . import motion
     for i, b in enumerate(script["beats"]):
         u = beat_img[i]
+        if "scene" not in u:
+            try:
+                u["scene"] = motion.Scene(u["path"], W, H, kind)
+            except Exception as e:  # noqa
+                log.warning("scene build failed: %s", str(e)[:120]); u["scene"] = None
+            u["cam"] = {"zoom": 1.0, "fx": 0.5, "fy": 0.5, "closeups": 0, "t": 0.0}
         cos = [{"label": l, "pt": u["points"].get(l)} for l in b["callouts"]]
         pts = [x["pt"] for x in cos if x["pt"]]
         focus = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else (0.5, 0.5)
-        vis.append({"type": "art", "path": u["path"], "callouts": cos, "focus": focus})
+        flow = None
+        fl = b.get("flow")
+        if fl:
+            fpts = [u["points"][n] for n in fl["path"] if n in u["points"]]
+            if len(fpts) >= 2:
+                flow = {"type": fl["type"], "pts": fpts}
+        vis.append({"type": "art", "path": u["path"], "callouts": cos, "focus": focus, "flow": flow,
+                    "scene": u["scene"], "cam": u["cam"], "first": id(u) not in seen})
+        seen.add(id(u))
     located = sum(1 for u in unique for l in u["labels"] if l in u["points"])
     log.info("callouts located: %d / %d", located, sum(len(u["labels"]) for u in unique))
 

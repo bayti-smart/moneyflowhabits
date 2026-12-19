@@ -12,8 +12,19 @@ def locate(image_path, labels):
               "using a 0-1000 grid (y from top, x from left). Skip any part that is not visible.\n"
               f"Parts: {labels}\n"
               'Return ONLY JSON: {"points":[{"label":"<exact part name>","y":int,"x":int}]}')
+    import time
+    res, err = None, None
+    for attempt in range(4):
+        try:
+            res = ask_json_image(prompt, image_path)
+            break
+        except Exception as e:  # noqa
+            err = e
+            time.sleep(6 * (attempt + 1))
+    if res is None:
+        log.warning("locate failed after retries: %s", str(err)[:150])
+        return {}
     try:
-        res = ask_json_image(prompt, image_path)
         out = {}
         for p in res.get("points", []):
             lab = next((l for l in labels if l.lower() == str(p.get("label", "")).lower()), None)

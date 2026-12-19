@@ -34,6 +34,7 @@ jobs:
         if: steps.gate.outputs.skip != '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
       - name: Brand art
         if: steps.gate.outputs.skip != '1'
