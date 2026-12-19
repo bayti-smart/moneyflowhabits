@@ -204,6 +204,7 @@ def render_beat(out, scene, beat, vis, audio, adur, gap, kind, cam_state, wd, fp
                 j = min(len(pp) - 1, int(np.searchsorted(scum, s)))
                 cv2.circle(frame, (int(pp[j][0]), int(pp[j][1])), int(H * 0.0075), (255, 255, 255), -1, cv2.LINE_AA)
                 cv2.circle(frame, (int(pp[j][0]), int(pp[j][1])), int(H * 0.0115), fcol, 2, cv2.LINE_AA)
+        used = []
         for k, (c, p) in enumerate(zip(cos, cpts)):
             t0 = 0.5 + k * 0.8
             if t < t0:
@@ -219,6 +220,12 @@ def render_beat(out, scene, beat, vis, audio, adur, gap, kind, cam_state, wd, fp
             bx = int(max(W * 0.02, min(W * 0.98 - bw, bx)))
             lo, hi = (H * 0.08, H * 0.58 - bh) if kind == "short" else (H * 0.09, H * 0.82 - bh)
             by = int(max(lo, min(hi, by)))
+            for _ in range(4):  # never let two labels overlap
+                hit = [r for r in used if not (bx + bw < r[0] or bx > r[0] + r[2] or by + bh < r[1] or by > r[1] + r[3])]
+                if not hit:
+                    break
+                by = int(by + bh * 1.25) if by + bh * 1.25 <= hi else int(max(lo, hit[0][1] - bh * 1.25))
+            used.append((bx, by, bw, bh))
             if ax is not None and 0 <= ax < W and 0 <= ay < H:
                 tx = bx if ax < bx else bx + bw
                 cv2.line(frame, (int(ax), int(ay)), (int(tx), int(by + bh / 2)), (20, 20, 20), 8, cv2.LINE_AA)
