@@ -8,6 +8,7 @@ short:
   height: 1920
   min_words: 100
   max_words: 145
+  review_pass: true
 
 long:
   width: 1920

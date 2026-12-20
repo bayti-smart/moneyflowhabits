@@ -102,7 +102,7 @@ def write(kind, attrs, strat, ideas, recent):
             break
         feedback = (f"\n\nYOUR PREVIOUS ATTEMPT HAD {w} WORDS. Rewrite so the total narration is "
                     f"between {k['min_words']} and {k['max_words']} words.")
-    if kind == "long" and k.get("review_pass"):
+    if k.get("review_pass"):
         script = review(script, k)
     last_prompt = ""
     for i, b in enumerate(script["beats"]):
@@ -137,7 +137,7 @@ def write(kind, attrs, strat, ideas, recent):
 
 def review(script, k):
     prompt = ("You are a strict technical fact-checker for a home-construction explainer channel. Review this script JSON. "
-              "Remove or rewrite any invented statistic, price, code number, brand, fabricated quote, wrong construction claim or risky DIY advice; "
+              "Remove or rewrite any invented statistic, price, code number, brand, fabricated quote, wrong construction claim or risky DIY advice. Delete every specific number, temperature, quantity, duration or percentage unless it is universally true and certain (for example 120 volts or 3 prongs); use words like \"hot\", \"a small amount\" or \"a few\" instead. "
               "replace with a correct general statement. Keep the same structure, similar length, the same JSON schema and the art/callouts fields. "
               "Return ONLY the corrected JSON.\n\n" + json.dumps(script, ensure_ascii=False))
     try:
