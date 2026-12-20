@@ -1,0 +1,13 @@
+How a Toilet Actually Works Without Power
+
+[NEW] You flush your toilet regularly, but do you know how it actually works?  | ['TOILET TANK', 'TOILET BOWL']
+[   ] Wait, isn't there an electric pump or motor hidden inside?  | ['TANK', 'PORCELAIN BOWL']
+[NEW] Nope, a standard toilet runs entirely on simple physics and gravity.  | ['FLUSH VALVE', 'OVERFLOW TUBE']
+[   ] Pushing the handle lifts a rubber flapper inside the tank.  | ['TRIP LEVER', 'RUBBER FLAPPER']
+[NEW] A rush of stored water flows down through rim jets and the siphon jet.  | ['RIM JETS', 'SIPHON JET']
+[NEW] That sudden rush fills the curved porcelain channel behind the bowl.  | ['TRAPWAY', 'CLOSET FLANGE']
+[   ] This creates a siphon effect that pulls the waste out of the bowl.  | ['TRAPWAY', 'DRAIN PIPE']
+[NEW] Once the bowl empties, air enters the trap and breaks the suction.  | ['WATER SEAL', 'TRAPWAY']
+[   ] Standing water stays behind to block sewer gases from entering your bathroom.  | ['WATER SEAL']
+[NEW] Meanwhile, the fill valve refills the tank until the float shuts it off.  | ['FILL VALVE', 'FLOAT', 'SUPPLY LINE']
+[   ] So without a motor, gravity and siphoning clear your bowl with every flush.  | ['TOILET TANK', 'TOILET BOWL']
