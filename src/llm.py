@@ -3,6 +3,7 @@ from .common import cfg, log
 
 
 _GBASE = "https://generativelanguage.googleapis.com/v1beta"
+_CANDS = []
 _MODEL = None
 
 
@@ -10,71 +11,74 @@ def _gheaders():
     return {"x-goog-api-key": os.environ["GEMINI_API_KEY"]}
 
 
-def _pick_model():
-    """Find the newest stable Flash model that this key can use (model names change over time)."""
-    global _MODEL
+def _candidates():
+    """Flash models usable with this key, most generous free quota first (newest preview models have tiny quotas)."""
+    global _CANDS
+    if _CANDS:
+        return _CANDS
     r = requests.get(f"{_GBASE}/models", headers=_gheaders(), params={"pageSize": 200}, timeout=60)
     r.raise_for_status()
     names = [m["name"].split("/")[-1] for m in r.json().get("models", [])
              if "generateContent" in m.get("supportedGenerationMethods", [])]
     log.info("Gemini models available: %s", ", ".join(names))
     skip = ("image", "tts", "live", "audio", "embedding", "robotics", "computer", "vision", "learnlm", "gemma", "customtools")
+    pref = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-flash-lite-latest"]
+    flash = [n for n in names if "flash" in n and not any(x in n for x in skip)]
 
     def ver(n):
         m = re.search(r"gemini-(\d+)(?:\.(\d+))?", n)
         return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+    rest = sorted([n for n in flash if n not in pref], key=ver, reverse=True)
+    _CANDS = [n for n in pref if n in names] + rest
+    if not _CANDS:
+        raise RuntimeError("No Gemini flash model available for this key")
+    log.info("Gemini model order: %s", _CANDS[:4])
+    return _CANDS
 
-    def ok(n, allow_preview, allow_lite):
-        if "flash" not in n or any(x in n for x in skip):
-            return False
-        if not allow_lite and "lite" in n:
-            return False
-        return allow_preview or not any(x in n for x in ("preview", "exp"))
-    for prev, lite in ((False, False), (True, False), (True, True)):
-        c = sorted([n for n in names if ok(n, prev, lite)], key=ver, reverse=True)
-        if c:
-            _MODEL = c[0]
-            log.info("Using Gemini model: %s", _MODEL)
-            return _MODEL
-    raise RuntimeError("No Gemini flash model available for this key")
+
+def _gpost(body, timeout=240):
+    """POST generateContent, rotating models on rate-limit / overload / missing-model errors."""
+    last = None
+    for attempt in range(2):
+        for m in list(_candidates()):
+            r = requests.post(f"{_GBASE}/models/{m}:generateContent", headers=_gheaders(), json=body, timeout=timeout)
+            if r.status_code in (404, 429, 500, 503):
+                last = f"{m}: HTTP {r.status_code}"
+                log.warning("Gemini %s -> HTTP %s; trying next model", m, r.status_code)
+                continue
+            if not r.ok:
+                log.warning("Gemini HTTP %s: %s", r.status_code, r.text[:300])
+            r.raise_for_status()
+            if _CANDS and _CANDS[0] != m:  # remember the model that works
+                _CANDS.remove(m); _CANDS.insert(0, m)
+            return r.json()
+        time.sleep(8)
+    raise RuntimeError(f"all Gemini models busy ({last})")
+
+
+def _gtext(j):
+    parts = j["candidates"][0]["content"]["parts"]
+    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
 
 def _gemini(prompt, system, temperature, json_mode):
-    global _MODEL
-    configured = cfg()["llm"].get("gemini_model", "auto")
-    model = _MODEL or (None if configured == "auto" else configured) or _pick_model()
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature, "maxOutputTokens": 16000}}
     if system:
         body["systemInstruction"] = {"parts": [{"text": system}]}
     if json_mode:
         body["generationConfig"]["responseMimeType"] = "application/json"
-    r = requests.post(f"{_GBASE}/models/{model}:generateContent", headers=_gheaders(), json=body, timeout=240)
-    if r.status_code == 404 and configured != "auto":  # configured name is gone: switch to auto-discovery
-        _MODEL = None
-        configured_model = _pick_model()
-        r = requests.post(f"{_GBASE}/models/{configured_model}:generateContent", headers=_gheaders(), json=body, timeout=240)
-    if not r.ok:
-        log.warning("Gemini HTTP %s: %s", r.status_code, r.text[:300])
-    r.raise_for_status()
-    _MODEL = _MODEL or model
-    parts = r.json()["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    return _gtext(_gpost(body))
 
 
 def ask_json_image(prompt, image_path, temperature=0.2):
     """Gemini vision call returning parsed JSON (used for locating parts in illustrations)."""
     import base64, mimetypes
-    global _MODEL
-    model = _MODEL or _pick_model()
     mime = mimetypes.guess_type(str(image_path))[0] or "image/jpeg"
     data = base64.b64encode(open(image_path, "rb").read()).decode()
     body = {"contents": [{"role": "user", "parts": [{"inline_data": {"mime_type": mime, "data": data}}, {"text": prompt}]}],
             "generationConfig": {"temperature": temperature, "maxOutputTokens": 2000, "responseMimeType": "application/json"}}
-    r = requests.post(f"{_GBASE}/models/{model}:generateContent", headers=_gheaders(), json=body, timeout=120)
-    r.raise_for_status()
-    parts = r.json()["candidates"][0]["content"]["parts"]
-    return parse_json("".join(p.get("text", "") for p in parts if not p.get("thought")))
+    return parse_json(_gtext(_gpost(body, 120)))
 
 
 def _groq(prompt, system, temperature, json_mode):

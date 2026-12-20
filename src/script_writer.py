@@ -24,7 +24,7 @@ SCHEMA = """{
  "thumb_text": "2-4 WORDS",
  "thumb_art_prompt": "an eye-catching cutaway picture of the main subject (max 40 words, no text)",
  "subject": "one sentence describing the recurring scene/setting used in every picture (e.g. a two-storey suburban house with grey roof and green lawn)",
- "beats": [ {"narration": "...", "art": {"prompt": "...", "reuse": false}, "callouts": ["PART NAME"], "flow": null} ]
+ "beats": [ {"narration": "...", "art": {"prompt": "...", "reuse": false}, "callouts": ["PART NAME"], "flow": null, "speaker": "main"} ]
 }"""
 
 
@@ -64,7 +64,12 @@ Lessons learned from our analytics (follow them):
 - Structure: hook with a clear promise (first 20 seconds) -> overview of the whole thing -> 5-7 sections, each opening up one layer/part with a vivid cutaway, what it does and why it matters -> common problems or myths -> short recap -> a natural call to subscribe.
 - Title style: {_note(strat, 'title_style', attrs['title_style'])}. Max 70 characters, primary keyword near the start.
 - description: 2-3 paragraphs, keyword-rich but natural. tags: 12-18 tags."""
-    return f"{common}\n{spec}\n\nReturn ONLY JSON in this exact shape:\n{SCHEMA}"
+    mix = ""
+    if attrs.get("voice_mix") == "mixed":
+        n = 3 if kind == "short" else 8
+        mix = (f"\n- TWO VOICES: a second narrator exists. Set \"speaker\": \"alt\" ONLY on beats that voice a common myth or misconception, a viewer's question, "
+               f"or a punchy twist line (at most {n} beats, never the first or last beat). Every other beat is \"main\".")
+    return f"{common}\n{spec}{mix}\n\nReturn ONLY JSON in this exact shape:\n{SCHEMA}"
 
 
 def clean(t):
@@ -119,6 +124,7 @@ def write(kind, attrs, strat, ideas, recent):
         b["art"] = {"prompt": p[:400], "reuse": reuse}
         labs = [clean(x)[:24] for x in (b.get("callouts") or []) if clean(x)]
         b["callouts"] = labs[:3]
+        b["speaker"] = "alt" if (attrs.get("voice_mix") == "mixed" and b.get("speaker") == "alt" and 0 < i < len(script["beats"]) - 1) else "main"
         fl = b.get("flow")
         if isinstance(fl, dict) and fl.get("type") in ("water", "electric", "heat", "air", "waste"):
             path = [clean(x)[:24] for x in (fl.get("path") or []) if clean(x)][:4]

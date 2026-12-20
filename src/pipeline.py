@@ -44,6 +44,13 @@ def main():
     arms, eps = strat["arms"][kind], strat.get("epsilon", 0.4)
     attrs = {dim: bandit.pick(kind, dim, vals, eps) for dim, vals in arms.items()
              if not (dim.startswith("publish_hour_") and dim != f"publish_hour_{a.slot}")}
+    alt_voice = None
+    if attrs.get("voice_mix") == "mixed":
+        import random
+        male = {"en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural"}
+        opp = [v for v in arms["voice"] if (v in male) != (attrs["voice"] in male)]
+        alt_voice = random.choice(opp) if opp else None
+        attrs["voice_alt"] = alt_voice
     hour = attrs.get("publish_hour", attrs.get(f"publish_hour_{a.slot}"))
     log.info("experiment attrs: %s", attrs)
 
@@ -64,7 +71,7 @@ def main():
     wd = ROOT / "out" / f"{stamp}_{kind}"
     wd.mkdir(parents=True, exist_ok=True)
 
-    audio = tts.synth(script["beats"], attrs["voice"], attrs["voice_rate"], wd)
+    audio = tts.synth(script["beats"], attrs["voice"], attrs["voice_rate"], wd, alt_voice)
 
     # ---- illustrations
     t0 = time.time()

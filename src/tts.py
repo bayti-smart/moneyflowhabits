@@ -42,19 +42,20 @@ def _estimate(text, dur):
     return out
 
 
-async def _all(beats, voice, rate, outdir):
+async def _all(beats, voice, rate, outdir, alt=None):
     res = []
     for i, b in enumerate(beats):
         p = Path(outdir) / f"a{i:03d}.mp3"
-        words = await _one(b["narration"], voice, rate, p)
+        v = alt if (alt and b.get("speaker") == "alt") else voice
+        words = await _one(b["narration"], v, rate, p)
         res.append((p, words))
     return res
 
 
-def synth(beats, voice, rate, outdir):
+def synth(beats, voice, rate, outdir, alt=None):
     """Writes b["_words"] (timed words) on every beat and returns [(audio_path, duration)]."""
     log.info("TTS: %d beats, voice=%s rate=%s", len(beats), voice, rate)
-    res = asyncio.run(_all(beats, voice, rate, outdir))
+    res = asyncio.run(_all(beats, voice, rate, outdir, alt))
     out = []
     for b, (p, words) in zip(beats, res):
         d = duration(p)

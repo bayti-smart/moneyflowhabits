@@ -57,6 +57,10 @@
         19,
         20,
         21
+      ],
+      "voice_mix": [
+        "single",
+        "mixed"
       ]
     },
     "long": {
@@ -115,6 +119,10 @@
         18,
         19,
         20
+      ],
+      "voice_mix": [
+        "single",
+        "mixed"
       ]
     }
   },
@@ -138,6 +146,8 @@
     "category:appliances": "How common appliances work inside: washer, dishwasher, fridge, disposal.",
     "art_style:isometric_cutaway": "3D isometric cutaway cartoon render.",
     "art_style:vector_infographic": "Flat vector isometric infographic.",
-    "art_style:diorama_3d": "Soft 3D diorama slice."
+    "art_style:diorama_3d": "Soft 3D diorama slice.",
+    "voice_mix:mixed": "A second voice (opposite gender) reads myths, viewer questions and punchy twists; the main voice reads everything else.",
+    "voice_mix:single": "One narrator for the whole video."
   }
 }
