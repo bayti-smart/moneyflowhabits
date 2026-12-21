@@ -108,8 +108,8 @@ def main():
             except Exception as e:  # noqa
                 log.warning("scene build failed: %s", str(e)[:120]); u["scene"] = None
             u["cam"] = {"zoom": 1.0, "fx": 0.5, "fy": 0.5, "closeups": 0, "t": 0.0}
-        cos = [{"label": l, "pt": u["points"].get(l)} for l in b["callouts"]]
-        pts = [x["pt"] for x in cos if x["pt"]]
+        cos = [{"label": l, "pt": u["points"][l]} for l in b["callouts"] if l in u["points"]]
+        pts = [x["pt"] for x in cos]
         focus = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else (0.5, 0.5)
         flow = None
         fl = b.get("flow")
