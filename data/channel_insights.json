@@ -1,0 +1,75 @@
+{
+  "traffic_sources": [
+    {
+      "insightTrafficSourceType": "YT_SEARCH",
+      "views": 11,
+      "estimatedMinutesWatched": 1
+    },
+    {
+      "insightTrafficSourceType": "YT_CHANNEL",
+      "views": 7,
+      "estimatedMinutesWatched": 10
+    },
+    {
+      "insightTrafficSourceType": "SHORTS",
+      "views": 4,
+      "estimatedMinutesWatched": 0
+    },
+    {
+      "insightTrafficSourceType": "NO_LINK_OTHER",
+      "views": 0,
+      "estimatedMinutesWatched": 0
+    }
+  ],
+  "search_terms": [
+    {
+      "insightTrafficSourceDetail": "psychology of money",
+      "views": 2
+    },
+    {
+      "insightTrafficSourceDetail": "the psychology of money",
+      "views": 2
+    },
+    {
+      "insightTrafficSourceDetail": "how to budget",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "rich people",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "side hustles",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "side hustles for extra money",
+      "views": 1
+    }
+  ],
+  "countries": [],
+  "demographics": [],
+  "devices": [
+    {
+      "deviceType": "MOBILE",
+      "views": 17,
+      "estimatedMinutesWatched": 11
+    },
+    {
+      "deviceType": "DESKTOP",
+      "views": 3,
+      "estimatedMinutesWatched": 0
+    },
+    {
+      "deviceType": "TV",
+      "views": 2,
+      "estimatedMinutesWatched": 1
+    }
+  ],
+  "retention_curves": {},
+  "comments": [],
+  "window": [
+    "2026-11-23",
+    "2026-12-20"
+  ]
+}
