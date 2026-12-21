@@ -27,17 +27,32 @@ def _multipart(fields):
     return body + f"--{b}--\r\n".encode(), f"multipart/form-data; boundary={b}"
 
 
+_LEDGER = {"file": None, "used": 0}
+
+
 def used_today():
-    from .common import load_json
-    d = load_json("neurons.json", {})
-    return d.get("used", 0) if d.get("date") == time.strftime("%Y-%m-%d", time.gmtime()) else 0
+    """Sum of every run's own ledger file for today (UTC): no shared file, so parallel runs never conflict."""
+    import glob
+    from .common import DATA, load_json
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    total = 0
+    for f in glob.glob(str(DATA / "neurons" / "*.json")):
+        try:
+            d = json.load(open(f))
+            total += d.get("used", 0) if d.get("date") == today else 0
+        except Exception:  # noqa
+            pass
+    legacy = load_json("neurons.json", {})
+    return total + (legacy.get("used", 0) if legacy.get("date") == today else 0)
 
 
 def add_usage(n):
-    from .common import load_json, save_json
-    today = time.strftime("%Y-%m-%d", time.gmtime())
-    d = load_json("neurons.json", {})
-    save_json("neurons.json", {"date": today, "used": (d.get("used", 0) if d.get("date") == today else 0) + n})
+    from .common import save_json
+    now = time.gmtime()
+    if _LEDGER["file"] is None:
+        _LEDGER["file"] = f"neurons/{time.strftime('%Y-%m-%d_%H%M%S', now)}_{os.getpid()}.json"
+    _LEDGER["used"] += n
+    save_json(_LEDGER["file"], {"date": time.strftime("%Y-%m-%d", now), "used": _LEDGER["used"]})
 
 
 def remaining_images():

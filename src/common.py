@@ -50,7 +50,7 @@ def load_json(name, default):
 
 
 def save_json(name, obj):
-    DATA.mkdir(exist_ok=True)
+    (DATA / name).parent.mkdir(parents=True, exist_ok=True)
     (DATA / name).write_text(json.dumps(obj, indent=2, ensure_ascii=False))
 
 
