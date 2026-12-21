@@ -1,7 +1,9 @@
 name: Daily Short (evening slot)
 on:
   schedule:
-    - cron: "0 15 * * *"
+    - cron: "37 15 * * *"
+    - cron: "11 19 * * *"
+    - cron: "53 22 * * *"
   workflow_dispatch:
     inputs:
       upload:
@@ -14,7 +16,17 @@ concurrency:
   group: short_b.yml
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: python3 scripts/gate.py short b >> "$GITHUB_OUTPUT"
   make:
+    needs: gate
+    if: needs.gate.outputs.skip != '1' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

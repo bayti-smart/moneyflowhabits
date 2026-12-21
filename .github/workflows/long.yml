@@ -1,7 +1,9 @@
 name: Daily Long
 on:
   schedule:
-    - cron: "0 14 * * *"
+    - cron: "27 14 * * *"
+    - cron: "5 18 * * *"
+    - cron: "41 21 * * *"
   workflow_dispatch:
     inputs:
       upload:
@@ -14,7 +16,17 @@ concurrency:
   group: long.yml
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: python3 scripts/gate.py long >> "$GITHUB_OUTPUT"
   make:
+    needs: gate
+    if: needs.gate.outputs.skip != '1' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
