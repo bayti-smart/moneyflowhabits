@@ -1,0 +1,48 @@
+{
+  "key": "20261222T025727_long",
+  "kind": "long",
+  "slot": null,
+  "youtube_id": "MraYBZaRfDA",
+  "title": "How a Dishwasher Works Step by Step: What Is Hidden Inside",
+  "primary_keyword": "how a dishwasher works step by step",
+  "tags": [
+    "how a dishwasher works step by step",
+    "how a dishwasher works",
+    "how does a dishwasher work",
+    "dishwasher cutaway",
+    "how a dishwasher works inside",
+    "dishwasher plumbing",
+    "inside a dishwasher",
+    "dishwasher repair",
+    "dishwasher leak under floor",
+    "water inlet valve dishwasher",
+    "dishwasher float switch",
+    "dishwasher circulation pump",
+    "dishwasher high loop",
+    "kitchen appliance repair",
+    "how appliances work"
+  ],
+  "publish_at": "2026-12-22T21:00:00Z",
+  "created_at": "2026-12-22T03:14:54.526403+00:00",
+  "words": 1081,
+  "duration_s": 424.2,
+  "attrs": {
+    "hook_style": "costly_mistake",
+    "category": "appliances",
+    "voice": "en-US-EmmaMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "isometric_cutaway",
+    "title_style": "hidden_truth",
+    "thumb_style": "cyan_dark",
+    "music": "off",
+    "publish_hour": 16,
+    "voice_mix": "single"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 29,
+    "failed": 0
+  }
+}
