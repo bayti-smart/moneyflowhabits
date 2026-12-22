@@ -1,0 +1,41 @@
+{
+  "key": "20261222T033921_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "rX6JQBVoEpE",
+  "title": "How a Garbage Disposal Works Inside",
+  "primary_keyword": "how a garbage disposal works",
+  "tags": [
+    "how a garbage disposal works",
+    "how kitchen garbage disposal works",
+    "garbage disposal inside",
+    "kitchen plumbing",
+    "garbage disposal animation",
+    "how appliances work",
+    "home systems explained",
+    "garbage disposal blades",
+    "under the sink plumbing"
+  ],
+  "publish_at": "2026-12-23T02:00:00Z",
+  "created_at": "2026-12-22T03:43:47.716642+00:00",
+  "words": 138,
+  "duration_s": 45.6,
+  "attrs": {
+    "hook_style": "misconception",
+    "category": "appliances",
+    "voice": "en-US-AvaMultilingualNeural",
+    "voice_rate": "+12%",
+    "art_style": "vector_infographic",
+    "music": "off",
+    "publish_hour_b": 21,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-BrianMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 6,
+    "failed": 0
+  }
+}
