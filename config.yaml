@@ -13,8 +13,8 @@ short:
 long:
   width: 1920
   height: 1080
-  min_words: 1250
-  max_words: 1600
+  min_words: 1650
+  max_words: 2050
   review_pass: true      # second LLM pass that removes risky/unverifiable claims
 
 llm:
