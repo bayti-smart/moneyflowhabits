@@ -1,0 +1,41 @@
+{
+  "key": "20261223T030120_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "qPKf-c0VDGI",
+  "title": "How a Toilet Actually Works Inside",
+  "primary_keyword": "how a toilet works step by step",
+  "tags": [
+    "how a toilet works step by step",
+    "how a toilet flush works",
+    "toilet mechanism inside",
+    "how plumbing works in a house",
+    "toilet tank parts",
+    "bathroom plumbing",
+    "home improvement",
+    "house systems",
+    "animated cutaway"
+  ],
+  "publish_at": "2026-12-24T01:00:00Z",
+  "created_at": "2026-12-23T03:02:59.327197+00:00",
+  "words": 115,
+  "duration_s": 36.5,
+  "attrs": {
+    "hook_style": "misconception",
+    "category": "plumbing",
+    "voice": "en-US-BrianMultilingualNeural",
+    "voice_rate": "+12%",
+    "art_style": "isometric_cutaway",
+    "music": "off",
+    "publish_hour_b": 20,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AvaMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 5,
+    "failed": 0
+  }
+}
