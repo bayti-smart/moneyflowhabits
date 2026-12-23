@@ -1,0 +1,47 @@
+{
+  "key": "20261223T015021_long",
+  "kind": "long",
+  "slot": null,
+  "youtube_id": "ojTaMZnluO0",
+  "title": "How Smoke Detectors Work: Hidden Safety Features in Your Home",
+  "primary_keyword": "how smoke detectors work",
+  "tags": [
+    "how smoke detectors work",
+    "how photoelectric smoke detectors work",
+    "how ionization smoke detectors work",
+    "how gfci works",
+    "how gfci outlet works",
+    "how do hardwired smoke detectors work",
+    "smoke detector cutaway",
+    "how fire alarm works",
+    "hidden safety features in house",
+    "fire blocking framing",
+    "expansion tank cutaway",
+    "gfci outlet inside",
+    "home safety systems",
+    "plumbing vent trap"
+  ],
+  "publish_at": "2026-12-24T00:00:00Z",
+  "created_at": "2026-12-23T02:14:32.001275+00:00",
+  "words": 1682,
+  "duration_s": 631.9,
+  "attrs": {
+    "hook_style": "misconception",
+    "category": "hidden_safety",
+    "voice": "en-US-BrianMultilingualNeural",
+    "voice_rate": "+6%",
+    "art_style": "vector_infographic",
+    "title_style": "number_list",
+    "thumb_style": "yellow_black",
+    "music": "off",
+    "publish_hour": 19,
+    "voice_mix": "single"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 29,
+    "failed": 0
+  }
+}
