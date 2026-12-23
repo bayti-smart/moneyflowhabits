@@ -1,0 +1,41 @@
+{
+  "key": "20261223T003554_shorta",
+  "kind": "short",
+  "slot": "a",
+  "youtube_id": "PqZMOWWtO_Y",
+  "title": "What's Really Holding Your House Up?",
+  "primary_keyword": "house framing",
+  "tags": [
+    "house framing",
+    "house framing explained",
+    "how a house is built",
+    "structure",
+    "studs",
+    "top plate",
+    "subfloor",
+    "foundation",
+    "home improvement",
+    "construction"
+  ],
+  "publish_at": "2026-12-23T18:00:00Z",
+  "created_at": "2026-12-23T00:38:27.261077+00:00",
+  "words": 108,
+  "duration_s": 37.5,
+  "attrs": {
+    "hook_style": "everyday_object",
+    "category": "structure",
+    "voice": "en-US-EmmaMultilingualNeural",
+    "voice_rate": "+12%",
+    "art_style": "vector_infographic",
+    "music": "off",
+    "publish_hour_a": 13,
+    "voice_mix": "single"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 8,
+    "failed": 0
+  }
+}
