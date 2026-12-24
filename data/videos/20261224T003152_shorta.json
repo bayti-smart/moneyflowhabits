@@ -1,0 +1,41 @@
+{
+  "key": "20261224T003152_shorta",
+  "kind": "short",
+  "slot": "a",
+  "youtube_id": "4XgtDdxeF6o",
+  "title": "How Do Double Pane Windows Actually Work?",
+  "primary_keyword": "how do double pane windows work",
+  "tags": [
+    "how do double pane windows work",
+    "double pane windows",
+    "insulated glass unit",
+    "how windows are made",
+    "window seal failure",
+    "low e glass",
+    "argon gas windows",
+    "home construction",
+    "house cutaway"
+  ],
+  "publish_at": "2026-12-24T16:00:00Z",
+  "created_at": "2026-12-24T00:36:51.299760+00:00",
+  "words": 155,
+  "duration_s": 60.2,
+  "attrs": {
+    "hook_style": "pov_inside",
+    "category": "windows_doors",
+    "voice": "en-US-EmmaMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "vector_infographic",
+    "music": "off",
+    "publish_hour_a": 11,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AndrewMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 6,
+    "failed": 0
+  }
+}
