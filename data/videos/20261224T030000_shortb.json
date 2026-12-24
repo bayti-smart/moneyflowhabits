@@ -1,0 +1,41 @@
+{
+  "key": "20261224T030000_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "xkqdC-N6po0",
+  "title": "How House Electrical Wiring Actually Works Inside Your Walls",
+  "primary_keyword": "how house electrical wiring work",
+  "tags": [
+    "how house electrical wiring work",
+    "house wiring",
+    "electrical wiring",
+    "how electricity works",
+    "electrical circuits",
+    "home electrical system",
+    "electrical safety",
+    "behind the walls",
+    "home improvement"
+  ],
+  "publish_at": "2026-12-25T02:00:00Z",
+  "created_at": "2026-12-24T03:04:31.558362+00:00",
+  "words": 109,
+  "duration_s": 43.6,
+  "attrs": {
+    "hook_style": "misconception",
+    "category": "electrical",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "isometric_cutaway",
+    "music": "off",
+    "publish_hour_b": 21,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AvaMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 6,
+    "failed": 0
+  }
+}
