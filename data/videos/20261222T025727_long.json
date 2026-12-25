@@ -38,11 +38,21 @@
     "publish_hour": 16,
     "voice_mix": "single"
   },
-  "metrics": null,
-  "score": null,
+  "metrics": {
+    "views": 0,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 0,
+    "averageViewPercentage": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+  },
+  "score": 0.5,
   "final": false,
   "images": {
     "generated": 29,
     "failed": 0
-  }
+  },
+  "metrics_end": "2026-12-24"
 }

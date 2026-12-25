@@ -21,8 +21,18 @@
   "words": 0,
   "duration_s": 59,
   "attrs": {},
-  "metrics": null,
-  "score": null,
+  "metrics": {
+    "views": 3,
+    "estimatedMinutesWatched": 2,
+    "averageViewDuration": 60,
+    "averageViewPercentage": 103.19,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+  },
+  "score": 0.4875,
   "final": false,
-  "recovered": true
+  "recovered": true,
+  "metrics_end": "2026-12-24"
 }
