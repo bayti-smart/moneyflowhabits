@@ -1,0 +1,42 @@
+{
+  "key": "20261225T025312_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "RWrQdIujHZY",
+  "title": "How Photoelectric Smoke Detectors Actually Work",
+  "primary_keyword": "how photoelectric smoke detectors work",
+  "tags": [
+    "how photoelectric smoke detectors work",
+    "how smoke alarm works",
+    "how optical smoke detector works",
+    "smoke detector cutaway",
+    "photoelectric smoke alarm",
+    "home safety features",
+    "how fire alarm works",
+    "inside smoke detector",
+    "home fire safety",
+    "smoke alarm maintenance"
+  ],
+  "publish_at": "2026-12-26T00:00:00Z",
+  "created_at": "2026-12-25T02:55:31.790302+00:00",
+  "words": 126,
+  "duration_s": 44.3,
+  "attrs": {
+    "hook_style": "everyday_object",
+    "category": "hidden_safety",
+    "voice": "en-US-EmmaMultilingualNeural",
+    "voice_rate": "+6%",
+    "art_style": "isometric_cutaway",
+    "music": "off",
+    "publish_hour_b": 19,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-BrianMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 7,
+    "failed": 0
+  }
+}
