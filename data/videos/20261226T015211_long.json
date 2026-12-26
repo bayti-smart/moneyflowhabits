@@ -1,0 +1,48 @@
+{
+  "key": "20261226T015211_long",
+  "kind": "long",
+  "slot": null,
+  "youtube_id": "ZSIFOuEqK3c",
+  "title": "How a Deck Really Works (Inside Cutaway)",
+  "primary_keyword": "how a deck is built",
+  "tags": [
+    "how a deck is built",
+    "deck framing",
+    "how decks are built",
+    "building a deck",
+    "deck cutaway",
+    "deck subframe",
+    "deck ledger board",
+    "deck footings",
+    "deck construction",
+    "ledger board flashing",
+    "deck framing explained",
+    "joist hangers",
+    "composite decking",
+    "backyard deck structure"
+  ],
+  "publish_at": "2026-12-27T00:00:00Z",
+  "created_at": "2026-12-26T02:07:42.294637+00:00",
+  "words": 1514,
+  "duration_s": 566.3,
+  "attrs": {
+    "hook_style": "pov_inside",
+    "category": "exterior",
+    "voice": "en-US-AvaMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "isometric_cutaway",
+    "title_style": "how_it_works",
+    "thumb_style": "yellow_black",
+    "music": "off",
+    "publish_hour": 19,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-BrianMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 29,
+    "failed": 0
+  }
+}
