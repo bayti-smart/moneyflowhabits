@@ -31,11 +31,21 @@
     "voice_mix": "mixed",
     "voice_alt": "en-US-AndrewMultilingualNeural"
   },
-  "metrics": null,
-  "score": null,
+  "metrics": {
+    "views": 9,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 27,
+    "averageViewPercentage": 52.76,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+  },
+  "score": 0.54,
   "final": false,
   "images": {
     "generated": 7,
     "failed": 0
-  }
+  },
+  "metrics_end": "2026-12-25"
 }

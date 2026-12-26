@@ -33,20 +33,20 @@
     "voice_alt": "en-US-EmmaMultilingualNeural"
   },
   "metrics": {
-    "views": 19,
-    "estimatedMinutesWatched": 3,
-    "averageViewDuration": 14,
-    "averageViewPercentage": 25.53,
+    "views": 42,
+    "estimatedMinutesWatched": 14,
+    "averageViewDuration": 46,
+    "averageViewPercentage": 79.62,
     "likes": 1,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 0
   },
-  "score": 0.5125,
+  "score": 0.73,
   "final": false,
   "images": {
     "generated": 7,
     "failed": 0
   },
-  "metrics_end": "2026-12-24"
+  "metrics_end": "2026-12-25"
 }
