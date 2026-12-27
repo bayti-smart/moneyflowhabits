@@ -1,0 +1,49 @@
+{
+  "key": "20261227T010913_long",
+  "kind": "long",
+  "slot": null,
+  "youtube_id": "s2BKRAnCvoo",
+  "title": "How a Dishwasher Works Inside: What Is Hidden Inside",
+  "primary_keyword": "how a dishwasher works",
+  "tags": [
+    "how a dishwasher works",
+    "dishwasher inside",
+    "dishwasher cutaway",
+    "kitchen appliances",
+    "dishwasher repair",
+    "how appliances work",
+    "home improvement",
+    "dishwasher pump",
+    "dishwasher heating element",
+    "dishwasher filter",
+    "plumbing system",
+    "appliance mechanics",
+    "how it works",
+    "animated cutaway",
+    "house systems"
+  ],
+  "publish_at": "2026-12-27T21:00:00Z",
+  "created_at": "2026-12-27T01:20:34.970024+00:00",
+  "words": 630,
+  "duration_s": 219.7,
+  "attrs": {
+    "hook_style": "misconception",
+    "category": "appliances",
+    "voice": "en-US-BrianMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "vector_infographic",
+    "title_style": "hidden_truth",
+    "thumb_style": "yellow_black",
+    "music": "off",
+    "publish_hour": 16,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AvaMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 25,
+    "failed": 0
+  }
+}
