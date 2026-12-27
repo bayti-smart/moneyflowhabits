@@ -1,0 +1,41 @@
+{
+  "key": "20261227T020855_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "TML0LPL2faI",
+  "title": "What's Inside Your Light Switch?",
+  "primary_keyword": "how house wiring works",
+  "tags": [
+    "how house wiring works",
+    "light switch wiring",
+    "electrical switch inside",
+    "home electrical system",
+    "how switches work",
+    "wall switch cutaway",
+    "residential wiring",
+    "electrical safety",
+    "home improvement",
+    "how stuff works"
+  ],
+  "publish_at": "2026-12-28T01:00:00Z",
+  "created_at": "2026-12-27T02:11:05.906119+00:00",
+  "words": 119,
+  "duration_s": 45.0,
+  "attrs": {
+    "hook_style": "mystery_reveal",
+    "category": "electrical",
+    "voice": "en-US-BrianMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "isometric_cutaway",
+    "music": "off",
+    "publish_hour_b": 20,
+    "voice_mix": "single"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 6,
+    "failed": 0
+  }
+}
