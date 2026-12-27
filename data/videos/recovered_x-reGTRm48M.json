@@ -22,17 +22,17 @@
   "duration_s": 59,
   "attrs": {},
   "metrics": {
-    "views": 3,
-    "estimatedMinutesWatched": 2,
-    "averageViewDuration": 60,
-    "averageViewPercentage": 103.19,
+    "views": 6,
+    "estimatedMinutesWatched": 3,
+    "averageViewDuration": 69,
+    "averageViewPercentage": 117.96,
     "likes": 1,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 0
   },
-  "score": 0.56,
+  "score": 0.5357,
   "final": false,
   "recovered": true,
-  "metrics_end": "2026-12-25"
+  "metrics_end": "2026-12-26"
 }

@@ -39,20 +39,20 @@
     "voice_mix": "single"
   },
   "metrics": {
-    "views": 2,
+    "views": 3,
     "estimatedMinutesWatched": 0,
-    "averageViewDuration": 0,
-    "averageViewPercentage": 0,
-    "likes": 0,
+    "averageViewDuration": 2,
+    "averageViewPercentage": 0.51,
+    "likes": 1,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 0
   },
-  "score": 0.6,
+  "score": 0.5,
   "final": false,
   "images": {
     "generated": 29,
     "failed": 0
   },
-  "metrics_end": "2026-12-25"
+  "metrics_end": "2026-12-26"
 }
