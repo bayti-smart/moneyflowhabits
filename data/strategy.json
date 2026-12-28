@@ -1,12 +1,22 @@
 {
-  "epsilon": 0.45,
+  "epsilon": 0.394,
   "guidelines": [
-    "The first sentence is the hook: a curious question or a surprising reveal about something the viewer sees every day. No greetings, no channel intro.",
-    "Explain layer by layer or part by part, one idea per beat, sentences under 16 words, plain spoken English.",
-    "Every beat should have something to look at: name the visible parts with short callout labels (1-3 words).",
-    "End with a payoff that ties back to the hook so the Short loops naturally."
+    "Prioritize electrical and appliance teardowns as core topics based on search intent and high early engagement.",
+    "Strictly use isometric 3D cutaway illustrations; completely avoid flat 2D vector infographics to address viewer feedback on visual quality.",
+    "Keep voice rate at +0% (standard pacing); avoid rushing explanations of physical mechanisms.",
+    "Open every Short with a 'mystery_reveal' hook or surprising visual question about a common home feature.",
+    "Use mixed voice tracks for dynamic narration pacing.",
+    "Write concise sentences under 16 words, introducing one physical layer or part per beat.",
+    "Include explicit 1-3 word callout labels for every visible part shown on screen.",
+    "Design seamless looping structures for Shorts by tying the final payoff back to the opening hook.",
+    "Use 'how_it_works' framing for long-form titles to maximize search CTR.",
+    "Publish Shorts during the late-morning window (around 11:00 AM) for optimal initial velocity."
   ],
-  "banned_topics": [],
+  "banned_topics": [
+    "general financial discipline or money psychology",
+    "side hustles and career advice",
+    "exterior landscaping and superficial curb appeal"
+  ],
   "arms": {
     "short": {
       "hook_style": [
@@ -14,7 +24,8 @@
         "misconception",
         "costly_mistake",
         "everyday_object",
-        "pov_inside"
+        "pov_inside",
+        "hidden_danger"
       ],
       "category": [
         "structure",
@@ -24,7 +35,8 @@
         "hvac",
         "windows_doors",
         "hidden_safety",
-        "appliances"
+        "appliances",
+        "smart_home"
       ],
       "voice": [
         "en-US-AndrewMultilingualNeural",
@@ -78,7 +90,8 @@
         "hvac",
         "windows_doors",
         "hidden_safety",
-        "appliances"
+        "appliances",
+        "smart_home"
       ],
       "voice": [
         "en-US-AndrewMultilingualNeural",
@@ -99,7 +112,8 @@
         "how_it_works",
         "hidden_truth",
         "mistake_warning",
-        "number_list"
+        "number_list",
+        "ultimate_guide"
       ],
       "thumb_style": [
         "yellow_black",
@@ -146,6 +160,9 @@
     "art_style:vector_infographic": "Flat vector isometric infographic.",
     "art_style:diorama_3d": "Soft 3D diorama slice.",
     "voice_mix:mixed": "A second voice (opposite gender) reads myths, viewer questions and punchy twists; the main voice reads everything else.",
-    "voice_mix:single": "One narrator for the whole video."
+    "voice_mix:single": "One narrator for the whole video.",
+    "hook_style:hidden_danger": "Hook focusing on a dangerous or costly code violation hidden behind standard finishes.",
+    "category:smart_home": "Deep dives into smart home hubs, structured wiring panels, and low-voltage integration.",
+    "title_style:ultimate_guide": "Comprehensive structural teardown title framing."
   }
 }

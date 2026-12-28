@@ -2,17 +2,37 @@
   "traffic_sources": [
     {
       "insightTrafficSourceType": "YT_SEARCH",
-      "views": 11,
-      "estimatedMinutesWatched": 1
+      "views": 138,
+      "estimatedMinutesWatched": 30
     },
     {
       "insightTrafficSourceType": "YT_CHANNEL",
-      "views": 7,
-      "estimatedMinutesWatched": 10
+      "views": 25,
+      "estimatedMinutesWatched": 16
+    },
+    {
+      "insightTrafficSourceType": "RELATED_VIDEO",
+      "views": 12,
+      "estimatedMinutesWatched": 13
     },
     {
       "insightTrafficSourceType": "SHORTS",
-      "views": 4,
+      "views": 11,
+      "estimatedMinutesWatched": 0
+    },
+    {
+      "insightTrafficSourceType": "SUBSCRIBER",
+      "views": 6,
+      "estimatedMinutesWatched": 0
+    },
+    {
+      "insightTrafficSourceType": "YT_OTHER_PAGE",
+      "views": 2,
+      "estimatedMinutesWatched": 0
+    },
+    {
+      "insightTrafficSourceType": "EXT_URL",
+      "views": 2,
       "estimatedMinutesWatched": 0
     },
     {
@@ -23,7 +43,15 @@
   ],
   "search_terms": [
     {
+      "insightTrafficSourceDetail": "how to build discipline",
+      "views": 4
+    },
+    {
       "insightTrafficSourceDetail": "psychology of money",
+      "views": 2
+    },
+    {
+      "insightTrafficSourceDetail": "residential electrical wiring",
       "views": 2
     },
     {
@@ -31,7 +59,39 @@
       "views": 2
     },
     {
+      "insightTrafficSourceDetail": "double glass window",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "electric work in house",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "electrical wiring",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "how does a washing machine work",
+      "views": 1
+    },
+    {
       "insightTrafficSourceDetail": "how to budget",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "inside washing machine",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "maqina e teshave",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "open neutral outlet",
+      "views": 1
+    },
+    {
+      "insightTrafficSourceDetail": "residential wiring",
       "views": 1
     },
     {
@@ -52,24 +112,57 @@
   "devices": [
     {
       "deviceType": "MOBILE",
-      "views": 17,
-      "estimatedMinutesWatched": 11
+      "views": 128,
+      "estimatedMinutesWatched": 32
     },
     {
       "deviceType": "DESKTOP",
-      "views": 3,
-      "estimatedMinutesWatched": 0
+      "views": 46,
+      "estimatedMinutesWatched": 16
     },
     {
       "deviceType": "TV",
-      "views": 2,
+      "views": 15,
+      "estimatedMinutesWatched": 11
+    },
+    {
+      "deviceType": "TABLET",
+      "views": 7,
       "estimatedMinutesWatched": 1
     }
   ],
-  "retention_curves": {},
-  "comments": [],
+  "retention_curves": {
+    "ojTaMZnluO0": {
+      "title": "How Smoke Detectors Work: Hidden Safety Features in Your Home",
+      "score": 0.3,
+      "retention": {}
+    },
+    "MraYBZaRfDA": {
+      "title": "How a Dishwasher Works Step by Step: What Is Hidden Inside",
+      "score": 0.34,
+      "retention": {}
+    },
+    "RwRybQIH5qA": {
+      "title": "How Roof Shingles Work: What Is Hidden Inside Your Roof",
+      "score": 0.54,
+      "retention": {}
+    },
+    "duZiboUeHUg": {
+      "title": "How a GFCI Outlet Really Works (Inside Cutaway)",
+      "score": 0.58,
+      "retention": {}
+    },
+    "DQrg7eV4_10": {
+      "title": "How Front Load Washing Machines Really Work (Cutaway)",
+      "score": 0.74,
+      "retention": {}
+    }
+  },
+  "comments": [
+    "The AI narration is okay, but graphics shown on the screen are quite poor - I expected better from the content creator."
+  ],
   "window": [
-    "2026-11-23",
-    "2026-12-20"
+    "2026-11-30",
+    "2026-12-27"
   ]
 }
