@@ -39,11 +39,21 @@
     "voice_mix": "mixed",
     "voice_alt": "en-US-EmmaMultilingualNeural"
   },
-  "metrics": null,
-  "score": null,
+  "metrics": {
+    "views": 7,
+    "estimatedMinutesWatched": 5,
+    "averageViewDuration": 49,
+    "averageViewPercentage": 8.45,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+  },
+  "score": 0.74,
   "final": false,
   "images": {
     "generated": 29,
     "failed": 0
-  }
+  },
+  "metrics_end": "2026-12-27"
 }
