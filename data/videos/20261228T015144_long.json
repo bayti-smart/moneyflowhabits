@@ -1,0 +1,49 @@
+{
+  "key": "20261228T015144_long",
+  "kind": "long",
+  "slot": null,
+  "youtube_id": "jJWCqcQVMFk",
+  "title": "How a Home Furnace Works: The Hidden Mistake Ruining Your System",
+  "primary_keyword": "how a home furnace works",
+  "tags": [
+    "how a home furnace works",
+    "how a furnace works animation",
+    "how a furnace works",
+    "furnace sequence of operation",
+    "how hvac works animation",
+    "gas furnace cutaway",
+    "how central heating works",
+    "furnace heat exchanger",
+    "hvac basics for homeowners",
+    "furnace blower motor",
+    "draft inducer motor",
+    "furnace troubleshooting",
+    "home heating system explained",
+    "how does a furnace work",
+    "condensing furnace explained"
+  ],
+  "publish_at": "2026-12-29T01:00:00Z",
+  "created_at": "2026-12-28T02:30:37.373158+00:00",
+  "words": 1627,
+  "duration_s": 721.3,
+  "attrs": {
+    "hook_style": "mystery_reveal",
+    "category": "hvac",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "-3%",
+    "art_style": "isometric_cutaway",
+    "title_style": "mistake_warning",
+    "thumb_style": "white_red",
+    "music": "off",
+    "publish_hour": 20,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AvaMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 29,
+    "failed": 0
+  }
+}
