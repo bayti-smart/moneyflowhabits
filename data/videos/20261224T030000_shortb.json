@@ -32,20 +32,20 @@
     "voice_alt": "en-US-AvaMultilingualNeural"
   },
   "metrics": {
-    "views": 21,
-    "estimatedMinutesWatched": 2,
-    "averageViewDuration": 25,
-    "averageViewPercentage": 56.11999999999999,
+    "views": 26,
+    "estimatedMinutesWatched": 3,
+    "averageViewDuration": 27,
+    "averageViewPercentage": 60.72,
     "likes": 0,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 0
   },
-  "score": 0.75,
+  "score": 0.7409,
   "final": false,
   "images": {
     "generated": 6,
     "failed": 0
   },
-  "metrics_end": "2026-12-27"
+  "metrics_end": "2026-12-28"
 }

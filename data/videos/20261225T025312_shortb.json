@@ -32,11 +32,21 @@
     "voice_mix": "mixed",
     "voice_alt": "en-US-BrianMultilingualNeural"
   },
-  "metrics": null,
-  "score": null,
+  "metrics": {
+    "views": 2,
+    "estimatedMinutesWatched": 0,
+    "averageViewDuration": 10,
+    "averageViewPercentage": 22.69,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "subscribersGained": 0
+  },
+  "score": 0.1773,
   "final": false,
   "images": {
     "generated": 7,
     "failed": 0
-  }
+  },
+  "metrics_end": "2026-12-28"
 }
