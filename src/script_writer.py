@@ -58,10 +58,10 @@ Lessons learned from our analytics (follow them):
 - Walk through the hidden layers/parts in a logical order (top to bottom, outside to inside, or step by step).
 - Title: max 60 characters, curiosity-driven, no hashtags. description: 2 short sentences. tags: 8-12 tags."""
     else:
-        spec = f"""FORMAT: long YouTube video, 8-10 minutes spoken.
-- Total narration {k['min_words']}-{k['max_words']} words across 46-58 beats (28-40 words per beat); the video must run at least 8.5 minutes.
-- Use roughly 22-28 NEW pictures; other beats reuse the previous picture.
-- Structure: hook with a clear promise (first 20 seconds) -> overview of the whole thing -> 5-7 sections, each opening up one layer/part with a vivid cutaway, what it does and why it matters -> common problems or myths -> short recap -> a natural call to subscribe.
+        spec = f"""FORMAT: long YouTube video, about 5-6 minutes spoken (short enough to keep viewers watching to the end).
+- Total narration {k['min_words']}-{k['max_words']} words across 34-44 beats (26-36 words per beat).
+- Use roughly 18-24 NEW pictures; other beats reuse the previous picture.
+- Structure: hook with a clear promise and a surprising visual question (first 15 seconds, no intro) -> overview of the whole thing -> 5-7 sections, each opening up one layer/part with a vivid cutaway, what it does and why it matters -> common problems or myths -> short recap -> a natural call to subscribe.
 - Title style: {_note(strat, 'title_style', attrs['title_style'])}. Max 70 characters, primary keyword near the start.
 - description: 2-3 paragraphs, keyword-rich but natural. tags: 12-18 tags."""
     mix = ""
