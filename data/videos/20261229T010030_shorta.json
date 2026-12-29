@@ -1,0 +1,41 @@
+{
+  "key": "20261229T010030_shorta",
+  "kind": "short",
+  "slot": "a",
+  "youtube_id": "rSHWfoD4BPo",
+  "title": "How Ionization Smoke Detectors Actually Work",
+  "primary_keyword": "how ionization smoke detectors work",
+  "tags": [
+    "how ionization smoke detectors work",
+    "how smoke detectors work",
+    "how do smoke detectors work alpha radiation",
+    "ionization smoke detector",
+    "smoke detector cutaway",
+    "home safety features",
+    "inside a smoke detector",
+    "how fire alarm works",
+    "smoke alarm explained"
+  ],
+  "publish_at": "2026-12-29T16:00:00Z",
+  "created_at": "2026-12-29T01:06:45.698771+00:00",
+  "words": 130,
+  "duration_s": 52.4,
+  "attrs": {
+    "hook_style": "mystery_reveal",
+    "category": "hidden_safety",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+6%",
+    "art_style": "isometric_cutaway",
+    "music": "off",
+    "publish_hour_a": 11,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AvaMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 6,
+    "failed": 0
+  }
+}
