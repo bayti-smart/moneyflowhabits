@@ -1,0 +1,39 @@
+{
+  "key": "20261230T012549_shorta",
+  "kind": "short",
+  "slot": "a",
+  "youtube_id": "SKiFOJoYqwE",
+  "title": "The Breaker Panel Mistake That Quietly Sparks Fires",
+  "primary_keyword": "how a breaker panel works",
+  "tags": [
+    "how a breaker panel works",
+    "circuit breaker panel",
+    "how house wiring works",
+    "electrical panel cutaway",
+    "how breakers work",
+    "breaker box explained",
+    "home electrical wiring",
+    "electrical safety"
+  ],
+  "publish_at": "2026-12-30T16:00:00Z",
+  "created_at": "2026-12-30T01:29:58.988589+00:00",
+  "words": 123,
+  "duration_s": 57.5,
+  "attrs": {
+    "hook_style": "costly_mistake",
+    "category": "electrical",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "vector_infographic",
+    "music": "off",
+    "publish_hour_a": 11,
+    "voice_mix": "single"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 5,
+    "failed": 0
+  }
+}
