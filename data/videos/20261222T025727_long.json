@@ -48,11 +48,11 @@
     "shares": 0,
     "subscribersGained": 0
   },
-  "score": 0.34,
-  "final": false,
+  "score": 0.3286,
+  "final": true,
   "images": {
     "generated": 29,
     "failed": 0
   },
-  "metrics_end": "2026-12-28"
+  "metrics_end": "2026-12-29"
 }
