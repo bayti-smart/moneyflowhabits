@@ -1,0 +1,41 @@
+{
+  "key": "20261230T031138_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "ND6ITt2XUHY",
+  "title": "How a Breaker Box Works: The Loose Screw Ruining Homes",
+  "primary_keyword": "how a breaker box works",
+  "tags": [
+    "how a breaker box works",
+    "breaker box",
+    "circuit breaker panel",
+    "open neutral",
+    "house wiring",
+    "electrical panel",
+    "home electrical",
+    "breaker panel",
+    "electrical safety"
+  ],
+  "publish_at": "2026-12-31T02:00:00Z",
+  "created_at": "2026-12-30T03:18:04.606461+00:00",
+  "words": 139,
+  "duration_s": 60.0,
+  "attrs": {
+    "hook_style": "costly_mistake",
+    "category": "electrical",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "isometric_cutaway",
+    "music": "off",
+    "publish_hour_b": 21,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AvaMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 6,
+    "failed": 0
+  }
+}
