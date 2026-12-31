@@ -1,0 +1,42 @@
+{
+  "key": "20261231T002852_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "SmRODoj4lsY",
+  "title": "What Is Really Under Your New Driveway?",
+  "primary_keyword": "how to build a new driveway",
+  "tags": [
+    "how to build a new driveway",
+    "concrete driveway layers",
+    "driveway subbase",
+    "how driveways are built",
+    "concrete slab",
+    "subgrade soil",
+    "gravel base",
+    "home construction",
+    "house systems",
+    "cutaway view"
+  ],
+  "publish_at": "2027-01-01T02:00:00Z",
+  "created_at": "2026-12-31T00:34:58.519806+00:00",
+  "words": 129,
+  "duration_s": 50.4,
+  "attrs": {
+    "hook_style": "mystery_reveal",
+    "category": "exterior",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "vector_infographic",
+    "music": "off",
+    "publish_hour_b": 21,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AvaMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 7,
+    "failed": 0
+  }
+}
