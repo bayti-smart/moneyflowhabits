@@ -1,0 +1,47 @@
+{
+  "key": "20261231T020941_long",
+  "kind": "long",
+  "slot": null,
+  "youtube_id": "lwb-BP6zu_Y",
+  "title": "How a Water Heater Really Works (Cutaway)",
+  "primary_keyword": "how a water heater works",
+  "tags": [
+    "how a water heater works",
+    "how storage water heater works",
+    "how water heater works animation",
+    "how a house plumbing system works",
+    "water heater cutaway",
+    "plumbing mechanics",
+    "anode rod explained",
+    "temperature pressure relief valve",
+    "water heater sediment",
+    "plumbing system inside house",
+    "how hot water heating system works",
+    "expansion tank explained",
+    "water heater teardown",
+    "home engineering cutaway"
+  ],
+  "publish_at": "2027-01-01T00:00:00Z",
+  "created_at": "2026-12-31T02:29:20.183713+00:00",
+  "words": 1126,
+  "duration_s": 477.6,
+  "attrs": {
+    "hook_style": "everyday_object",
+    "category": "plumbing",
+    "voice": "en-US-EmmaMultilingualNeural",
+    "voice_rate": "-3%",
+    "art_style": "isometric_cutaway",
+    "title_style": "how_it_works",
+    "thumb_style": "yellow_black",
+    "music": "off",
+    "publish_hour": 19,
+    "voice_mix": "single"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 26,
+    "failed": 0
+  }
+}
