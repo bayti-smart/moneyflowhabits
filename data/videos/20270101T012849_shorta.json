@@ -1,0 +1,42 @@
+{
+  "key": "20270101T012849_shorta",
+  "kind": "short",
+  "slot": "a",
+  "youtube_id": "_HJD5mgiDSI",
+  "title": "What's Hiding Inside Your Window Glass?",
+  "primary_keyword": "how do double pane windows work",
+  "tags": [
+    "how do double pane windows work",
+    "double pane windows",
+    "window insulation",
+    "home improvement",
+    "home maintenance",
+    "how it works",
+    "window layers",
+    "glass panes",
+    "energy efficiency",
+    "house systems"
+  ],
+  "publish_at": "2027-01-01T20:00:00Z",
+  "created_at": "2027-01-01T01:31:20.965799+00:00",
+  "words": 114,
+  "duration_s": 42.5,
+  "attrs": {
+    "hook_style": "hidden_danger",
+    "category": "windows_doors",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "vector_infographic",
+    "music": "off",
+    "publish_hour_a": 15,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AvaMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 7,
+    "failed": 0
+  }
+}
