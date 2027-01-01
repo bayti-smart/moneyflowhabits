@@ -1,0 +1,49 @@
+{
+  "key": "20270101T021604_long",
+  "kind": "long",
+  "slot": null,
+  "youtube_id": "_R40-hzIF7o",
+  "title": "How Roof Shingles Really Work (Cutaway)",
+  "primary_keyword": "how roof shingles work",
+  "tags": [
+    "how roof shingles work",
+    "roof shingles cutaway",
+    "roofing layers explained",
+    "how a roof is built",
+    "roof deck protection",
+    "underlayment layers",
+    "roofing anatomy",
+    "home exterior systems",
+    "roof construction",
+    "asphalt shingle layers",
+    "house structure",
+    "roofing basics",
+    "attic ventilation",
+    "weatherproofing a roof",
+    "home maintenance"
+  ],
+  "publish_at": "2027-01-01T22:00:00Z",
+  "created_at": "2027-01-01T02:25:15.088016+00:00",
+  "words": 681,
+  "duration_s": 253.3,
+  "attrs": {
+    "hook_style": "everyday_object",
+    "category": "exterior",
+    "voice": "en-US-AvaMultilingualNeural",
+    "voice_rate": "-3%",
+    "art_style": "isometric_cutaway",
+    "title_style": "how_it_works",
+    "thumb_style": "white_red",
+    "music": "off",
+    "publish_hour": 17,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AndrewMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 17,
+    "failed": 0
+  }
+}
