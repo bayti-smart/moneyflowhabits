@@ -1,0 +1,41 @@
+{
+  "key": "20270101T002438_shortb",
+  "kind": "short",
+  "slot": "b",
+  "youtube_id": "uRZsGVDuQYA",
+  "title": "How Garage Door Sensors Actually Work Inside",
+  "primary_keyword": "how do garage door sensors work",
+  "tags": [
+    "how do garage door sensors work",
+    "how garage door sensors work",
+    "garage door sensor",
+    "garage door safety sensor",
+    "how garage door works animation",
+    "garage door opener",
+    "garage door mechanism",
+    "garage door reverse",
+    "home engineering",
+    "garage door cutaway"
+  ],
+  "publish_at": "2027-01-01T23:00:00Z",
+  "created_at": "2027-01-01T00:28:28.897303+00:00",
+  "words": 134,
+  "duration_s": 54.7,
+  "attrs": {
+    "hook_style": "pov_inside",
+    "category": "windows_doors",
+    "voice": "en-US-AvaMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "vector_infographic",
+    "music": "off",
+    "publish_hour_b": 18,
+    "voice_mix": "single"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 6,
+    "failed": 0
+  }
+}
