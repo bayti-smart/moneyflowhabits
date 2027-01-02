@@ -31,7 +31,7 @@
     "voice_mix": "single"
   },
   "metrics": {
-    "views": 9,
+    "views": 10,
     "estimatedMinutesWatched": 0,
     "averageViewDuration": 5,
     "averageViewPercentage": 10.69,
@@ -40,11 +40,11 @@
     "shares": 0,
     "subscribersGained": 0
   },
-  "score": 0.3514,
+  "score": 0.3421,
   "final": false,
   "images": {
     "generated": 6,
     "failed": 0
   },
-  "metrics_end": "2026-12-31"
+  "metrics_end": "2027-01-01"
 }

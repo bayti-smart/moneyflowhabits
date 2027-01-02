@@ -39,20 +39,20 @@
     "voice_alt": "en-US-BrianMultilingualNeural"
   },
   "metrics": {
-    "views": 1,
+    "views": 3,
     "estimatedMinutesWatched": 2,
-    "averageViewDuration": 153,
-    "averageViewPercentage": 26.57,
+    "averageViewDuration": 82,
+    "averageViewPercentage": 14.27,
     "likes": 0,
     "comments": 0,
     "shares": 0,
     "subscribersGained": 0
   },
-  "score": 0.5667,
+  "score": 0.5889,
   "final": false,
   "images": {
     "generated": 29,
     "failed": 0
   },
-  "metrics_end": "2026-12-31"
+  "metrics_end": "2027-01-01"
 }
