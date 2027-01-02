@@ -1,0 +1,41 @@
+{
+  "key": "20270102T011939_shorta",
+  "kind": "short",
+  "slot": "a",
+  "youtube_id": "Kse8fFAruoQ",
+  "title": "How a Gas Furnace Works: The Hidden Danger Inside",
+  "primary_keyword": "how a gas furnace works",
+  "tags": [
+    "how a gas furnace works",
+    "gas furnace",
+    "furnace sequence of operation",
+    "heat exchanger",
+    "cracked heat exchanger",
+    "furnace cutaway",
+    "how hvac works",
+    "hvac basics",
+    "carbon monoxide furnace"
+  ],
+  "publish_at": "2027-01-02T17:00:00Z",
+  "created_at": "2027-01-02T01:26:01.019467+00:00",
+  "words": 163,
+  "duration_s": 67.3,
+  "attrs": {
+    "hook_style": "hidden_danger",
+    "category": "hvac",
+    "voice": "en-US-AvaMultilingualNeural",
+    "voice_rate": "+0%",
+    "art_style": "vector_infographic",
+    "music": "off",
+    "publish_hour_a": 12,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AndrewMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 6,
+    "failed": 0
+  }
+}
