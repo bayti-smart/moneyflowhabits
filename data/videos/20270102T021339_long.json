@@ -1,0 +1,49 @@
+{
+  "key": "20270102T021339_long",
+  "kind": "long",
+  "slot": null,
+  "youtube_id": "rI8h0anlWJE",
+  "title": "How a Washing Machine Works Inside: The Complete Cutaway Teardown",
+  "primary_keyword": "how a washing machine works inside",
+  "tags": [
+    "how a washing machine works inside",
+    "how a washing machine works",
+    "washing machine cutaway",
+    "how appliances work",
+    "home appliance repair",
+    "washing machine inner drum",
+    "how a washer machine works",
+    "washing machine pump",
+    "appliance teardown",
+    "how a laundry machine works",
+    "home plumbing systems",
+    "how things work",
+    "3d cutaway animation",
+    "washing machine mechanics",
+    "how a washing machine works step by step"
+  ],
+  "publish_at": "2027-01-03T00:00:00Z",
+  "created_at": "2027-01-02T02:30:03.620513+00:00",
+  "words": 840,
+  "duration_s": 325.7,
+  "attrs": {
+    "hook_style": "costly_mistake",
+    "category": "appliances",
+    "voice": "en-US-AvaMultilingualNeural",
+    "voice_rate": "-3%",
+    "art_style": "isometric_cutaway",
+    "title_style": "ultimate_guide",
+    "thumb_style": "white_red",
+    "music": "off",
+    "publish_hour": 19,
+    "voice_mix": "mixed",
+    "voice_alt": "en-US-AndrewMultilingualNeural"
+  },
+  "metrics": null,
+  "score": null,
+  "final": false,
+  "images": {
+    "generated": 25,
+    "failed": 0
+  }
+}
